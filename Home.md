@@ -25,4 +25,5 @@ Pkg.add("https://github.com/Smolkaa/ExESS.jl.git#dev")
 Note that this version may contain bugs and is not recommended for general use.
 
 ## Manual
-[[Custom Coordinates]]
+
+* [[Custom Coordinates]] - Gives an overview of the custom coordinates for positions and velocities, how to construct, and how to use them.
