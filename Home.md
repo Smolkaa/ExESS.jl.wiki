@@ -1,6 +1,6 @@
 # Extraterrestrial Exosphere and Surface Simulations
 
-<img src='https://github.com/Smolkaa/ExESS.jl/blob/main/res/exess_logo.svg' alt="logo" align="right" width="40px" height="40px">
+<img src='https://github.com/Smolkaa/ExESS.jl/blob/main/res/exess_logo.svg' alt="logo" align="right" width="20%" height="20%">
 
 _by A. Smolka ([a.smolka@tum.de](mailto:a.smolka@tum.de))_
 
@@ -26,7 +26,7 @@ Note that this version may contain bugs and is not recommended for general use.
 
 ## Manual
 
-<img src='https://github.com/Smolkaa/ExESS.jl/blob/main/res/exess-coords-logo.svg' alt="logo" align="left" width="7%" height="7%"> 
+<img src='https://github.com/Smolkaa/ExESS.jl/blob/main/res/exess-coords-logo.svg' alt="logo" align="left" width="75px" height="75px"> 
 
 [[Custom Coordinates]]   
 Gives an overview of the custom coordinates for positions    
