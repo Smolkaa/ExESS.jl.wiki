@@ -16,8 +16,7 @@ ExESS
        └─ GlobalSphericalVelocity{T<:AbstractFloat}
 ```
 
-In this instance, global coordinate systems originate in the center of the respective central body of the exosphere, such as the Moon. While the orientation of the coordinate axes is not generally fixed for all applications, the library assumes that for cartesian systems, the global x-axis is pointing towards the subsolar point and, thus, the Sun. This means, for instance, that for a [`GlobalCartesianPosition`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/base/coordinates.jl), the subsolar point on the
-Moon is
+In this instance, global coordinate systems originate in the center of the respective central body of the exosphere, such as the Moon. While the orientation of the coordinate axes is not generally fixed for all applications, the library assumes that for cartesian systems, the global x-axis is pointing towards the subsolar point and, thus, the Sun. This means, for instance, that for a [`GlobalCartesianPosition`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/base/coordinates.jl), the subsolar point on the Moon is
 ```julia
 GlobalCartesianPosition(LUNAR_RADIUS, 0, 0) # subsolar point
 ```
@@ -37,8 +36,7 @@ Please note that these custom coordinates can be used differently depending on t
 
 # Constructors
 
-The easiest way to create a custom coordinate is to pass each one of the three coordinates 
-to the respective constructor:
+The easiest way to create a custom coordinate is to pass each one of the three coordinates to the respective constructor:
 ```julia
 # position coordinates
 GlobalCartesianPosition(LUNAR_RADIUS, 0, 0)
@@ -62,8 +60,7 @@ x == GlobalCartesianPosition(x) # true
 
 ## Coordinate Transformation
 
-The true strength of the custom coordinates lies in their ability to transform between different coordinate types. The conversions are directly implemented in the outer constructors as well as in many functions
-The true strength of the custom coordinates lies in their ability to transform between different coordinate types. The conversions are directly implemented in the outer constructors as well as in many functions relying on explicit coordinate systems. For example, one can convert a `GlobalCartesianPosition` to a `GlobalSphericalPosition` by calling the respective constructor: relying on explicit coordinate systems. For example, one can convert a `GlobalCartesianPosition` to a `GlobalSphericalPosition` by calling the respective constructor:
+The true strength of the custom coordinates lies in their ability to transform between different coordinate types. The conversions are directly implemented in the outer constructors as well as in many functions. The true strength of the custom coordinates lies in their ability to transform between different coordinate types. The conversions are directly implemented in the outer constructors as well as in many functions relying on explicit coordinate systems. For example, one can convert a `GlobalCartesianPosition` to a `GlobalSphericalPosition` by calling the respective constructor: relying on explicit coordinate systems. For example, one can convert a `GlobalCartesianPosition` to a `GlobalSphericalPosition` by calling the respective constructor:
 
 ```julia
 gcp = GlobalCartesianPosition(1/sqrt(2) * LUNAR_RADIUS, 1/sqrt(2) * LUNAR_RADIUS, 0)
@@ -72,17 +69,17 @@ gsp = GlobalSphericalPosition(gcp)
 
 The full list of currently implemented transformations for positional arguments is given in the table below:
 
-| From                              | To                                | Implemented |
-|:----------------------------------|:----------------------------------|:-----------:|
-| [`GlobalCartesianPosition`](@ref) | [`GlobalCartesianPosition`](@ref) | ✓           |
-| [`GlobalCartesianPosition`](@ref) | [`GlobalSphericalPosition`](@ref) | ✓           |
-| [`GlobalCartesianPosition`](@ref) | [`LocalCartesianPosition`](@ref)  |             |
-| [`GlobalSphericalPosition`](@ref) | [`GlobalCartesianPosition`](@ref) | ✓           |
-| [`GlobalSphericalPosition`](@ref) | [`GlobalSphericalPosition`](@ref) | ✓           |
-| [`GlobalSphericalPosition`](@ref) | [`LocalCartesianPosition`](@ref)  |             |
-| [`LocalCartesianPosition`](@ref)  | [`GlobalCartesianPosition`](@ref) |             |
-| [`LocalCartesianPosition`](@ref)  | [`GlobalSphericalPosition`](@ref) |             |
-| [`LocalCartesianPosition`](@ref)  | [`LocalCartesianPosition`](@ref)  | ✓           |
+| From                                                                                               | To                                                                                                 | Implemented |
+|:---------------------------------------------------------------------------------------------------|:---------------------------------------------------------------------------------------------------|:-----------:|
+| [`GlobalCartesianPosition`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/base/coordinates.jl) | [`GlobalCartesianPosition`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/base/coordinates.jl) | ✓           |
+| [`GlobalCartesianPosition`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/base/coordinates.jl) | [`GlobalSphericalPosition`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/base/coordinates.jl) | ✓           |
+| [`GlobalCartesianPosition`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/base/coordinates.jl) | [`LocalCartesianPosition`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/base/coordinates.jl)  |             |
+| [`GlobalSphericalPosition`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/base/coordinates.jl) | [`GlobalCartesianPosition`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/base/coordinates.jl) | ✓           |
+| [`GlobalSphericalPosition`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/base/coordinates.jl) | [`GlobalSphericalPosition`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/base/coordinates.jl) | ✓           |
+| [`GlobalSphericalPosition`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/base/coordinates.jl) | [`LocalCartesianPosition`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/base/coordinates.jl)  |             |
+| [`LocalCartesianPosition`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/base/coordinates.jl)  | [`GlobalCartesianPosition`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/base/coordinates.jl) |             |
+| [`LocalCartesianPosition`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/base/coordinates.jl)  | [`GlobalSphericalPosition`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/base/coordinates.jl) |             |
+| [`LocalCartesianPosition`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/base/coordinates.jl)  | [`LocalCartesianPosition`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/base/coordinates.jl)  | ✓           |
 
 Please note that some transformations cannot be made without providing additional information to the conversion. For example, converting any local position into a global position already requires global knowledge of the center of the local coordinate system.
 
@@ -95,14 +92,14 @@ gsv = GlobalSphericalVelocity(GlobalCartesianPosition(LUNAR_RADIUS, 0, 0), gcv)
 
 Based on all the available conversions between the position vectors, the positional argument can be applicable and convertable (generally, a global position is required). The full list of currently implemented transformations for velocity arguments is given in the table below:
 
-| From                              | To                                | Implemented |
-|:----------------------------------|:----------------------------------|:-----------:|
-| [`GlobalCartesianVelocity`](@ref) | [`GlobalCartesianVelocity`](@ref) | ✓           |
-| [`GlobalCartesianVelocity`](@ref) | [`GlobalSphericalVelocity`](@ref) | ✓           |
-| [`GlobalCartesianVelocity`](@ref) | [`LocalCartesianVelocity`](@ref)  | ✓           |
-| [`GlobalSphericalVelocity`](@ref) | [`GlobalCartesianVelocity`](@ref) | ✓           |
-| [`GlobalSphericalVelocity`](@ref) | [`GlobalSphericalVelocity`](@ref) | ✓           |
-| [`GlobalSphericalVelocity`](@ref) | [`LocalCartesianVelocity`](@ref)  | ✓           |
-| [`LocalCartesianVelocity`](@ref)  | [`GlobalCartesianVelocity`](@ref) | ✓           |
-| [`LocalCartesianVelocity`](@ref)  | [`GlobalSphericalVelocity`](@ref) | ✓           |
-| [`LocalCartesianVelocity`](@ref)  | [`LocalCartesianVelocity`](@ref)  | ✓           |
+| From                                                                                               | To                                                                                                 | Implemented |
+|:---------------------------------------------------------------------------------------------------|:---------------------------------------------------------------------------------------------------|:-----------:|
+| [`GlobalCartesianVelocity`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/base/coordinates.jl) | [`GlobalCartesianVelocity`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/base/coordinates.jl) | ✓           |
+| [`GlobalCartesianVelocity`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/base/coordinates.jl) | [`GlobalSphericalVelocity`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/base/coordinates.jl) | ✓           |
+| [`GlobalCartesianVelocity`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/base/coordinates.jl) | [`LocalCartesianVelocity`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/base/coordinates.jl)  | ✓           |
+| [`GlobalSphericalVelocity`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/base/coordinates.jl) | [`GlobalCartesianVelocity`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/base/coordinates.jl) | ✓           |
+| [`GlobalSphericalVelocity`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/base/coordinates.jl) | [`GlobalSphericalVelocity`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/base/coordinates.jl) | ✓           |
+| [`GlobalSphericalVelocity`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/base/coordinates.jl) | [`LocalCartesianVelocity`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/base/coordinates.jl)  | ✓           |
+| [`LocalCartesianVelocity`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/base/coordinates.jl)  | [`GlobalCartesianVelocity`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/base/coordinates.jl) | ✓           |
+| [`LocalCartesianVelocity`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/base/coordinates.jl)  | [`GlobalSphericalVelocity`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/base/coordinates.jl) | ✓           |
+| [`LocalCartesianVelocity`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/base/coordinates.jl)  | [`LocalCartesianVelocity`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/base/coordinates.jl)  | ✓           |
