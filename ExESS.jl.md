@@ -1,4 +1,4 @@
-<img src='https://github.com/Smolkaa/ExESS.jl/blob/main/res/exess_logo.svg' alt="logo" align="right" width="17%" height="17%">
+<img src='https://github.com/Smolkaa/ExESS.jl/blob/main/res/exess_logo.svg' alt="logo" align="right" width="20%" height="20%">
 
 **Extraterrestrial Exosphere and Surface Simulations**
 
