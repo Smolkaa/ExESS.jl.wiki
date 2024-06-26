@@ -8,7 +8,7 @@ Scientific code library for simulating surface-bounded exosphere environments of
 bodies in the solar system. Note that the package is under development and subject to 
 frequent changes. For questions, please contact the A. Smolka via email.
 
-# Installation & Usage
+## Installation & Usage
 
 Please refer to the [official guide](https://julialang.org/downloads/platform/) to 
 installing Julia on your machine. The `ExESS.jl` package can be installed using Julia's 
@@ -24,4 +24,6 @@ Pkg.add("https://github.com/Smolkaa/ExESS.jl.git#dev")
 ```
 Note that this version may contain bugs and is not recommended for general use.
 
-# Table of Contents
+## Table of Contents
+
+[[Custom Coordinates]]
