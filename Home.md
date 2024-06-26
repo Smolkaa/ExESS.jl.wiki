@@ -26,8 +26,7 @@ Note that this version may contain bugs and is not recommended for general use.
 
 ## Manual
 
-<img src='https://github.com/Smolkaa/ExESS.jl/blob/main/res/exess-coords-logo.svg' alt="logo" align="left" width="75px" height="75px"> 
+<img src='https://github.com/Smolkaa/ExESS.jl/blob/main/res/exess-coords-logo.svg' alt="logo" align="left" width="75px" height="75px" href=""> 
 
 [[Custom Coordinates]]   
-Gives an overview of the custom coordinates for positions    
-and velocities, how to construct, and how to use them.  
+It gives an overview of the custom coordinates for positions and velocities, how to construct them, and how to use them.  
