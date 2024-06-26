@@ -1,7 +1,6 @@
 <img src='https://github.com/Smolkaa/ExESS.jl/blob/main/res/exess_logo.svg' alt="logo" align="right" width="20%" height="20%">
 
-**Extraterrestrial Exosphere and Surface Simulations**
-
+**Extraterrestrial Exosphere and Surface Simulations**  
 _by A. Smolka ([a.smolka@tum.de](mailto:a.smolka@tum.de))_
 
 Scientific code library for simulating surface-bounded exosphere environments of airless 
