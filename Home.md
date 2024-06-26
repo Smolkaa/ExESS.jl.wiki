@@ -24,7 +24,7 @@ Pkg.add("https://github.com/Smolkaa/ExESS.jl.git#dev")
 ```
 Note that this version may contain bugs and is not recommended for general use.
 
-## Manual
+## Manuals
 
 <a href="https://github.com/Smolkaa/ExESS.jl/wiki/Custom-Coordinates"><img src='https://github.com/Smolkaa/ExESS.jl/blob/main/res/exess-coords-logo.svg' alt="logo" align="left" width="75px" height="75px"></a>
 
