@@ -1,6 +1,6 @@
 # Extraterrestrial Exosphere and Surface Simulations
 
-<img src='https://github.com/Smolkaa/ExESS.jl/blob/main/res/exess_logo.svg' alt="logo" align="right" width="175px" height="175px">
+<img src='https://github.com/Smolkaa/ExESS.jl/blob/main/res/exess_logo.svg' alt="logo" align="right" width="150px" height="150px">
 
 _by A. Smolka ([a.smolka@tum.de](mailto:a.smolka@tum.de))_
 
