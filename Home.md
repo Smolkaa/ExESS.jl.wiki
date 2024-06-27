@@ -26,7 +26,8 @@ Note that this version may contain bugs and is not recommended for general use.
 
 ## Manuals
 
-<a href="https://github.com/Smolkaa/ExESS.jl/wiki/Custom-Coordinates"><img src='https://github.com/Smolkaa/ExESS.jl/blob/main/res/exess-coords-icon.svg' alt="logo" align="left" width="75px" height="75px"></a>
+The following list contains all the manuals for the usage of the `ExESS.jl` package. Click on the link or the respective icon to reach the manual.
 
-[[Custom Coordinates]]   
-It gives an overview of the custom coordinates for positions and velocities, how to construct them, and how to use them.
+| **Link** | **Description** |
+| --- | -----------------------------------------------------------------------------| 
+| <a href="https://github.com/Smolkaa/ExESS.jl/wiki/Custom-Coordinates"><img src='https://github.com/Smolkaa/ExESS.jl/blob/main/res/exess-coords-icon.svg' alt="logo" align="left" width="75px" height="75px"></a> | **Custom Coordinates:** This manual provides an overview of the custom coordinates introduced in the `ExESS.jl` package. These include both position and velocity vectors in cartesian and spherical reference frames, how to construct and how to use them. |
