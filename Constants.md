@@ -2,15 +2,17 @@
 
 Value taken from the [NIST CODATA database](https://physics.nist.gov/cuu/Constants/).
 
-| **Constant** | **Value** | **Unit** | **Information** |
-| --- | --- | --- | --- | 
-| [`AVOGADRO_CONSTANT`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/base/constants.jl) | `6.02214086e23` | (mol-1) | |
-| [`BOLTZMANN_CONSTANT`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/base/constants.jl) | `1.380649e-23` | (J K-1) | |
-| [`ELEMENTARY_CHARGE`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/base/constants.jl) | `1.602176634e-19` | (C) | |
-| [`GRAVITATIONAL_CONSTANT`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/base/constants.jl) | `6.67430e-11` | (m3 kg-1 s-2) | Uncertainty: `0.00015e-11` (m3 kg-1 s-2) |
-| [`PLANCK_CONSTANT`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/base/constants.jl) | `6.62607015e-34` | (m2 kg s-1) | |
-| [`STEFAN_BOLTZMANN_CONSTANT`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/base/constants.jl) | `5.670374419e-8` | (W m-2 K-4) | |
-| [`UNIVERSAL_GAS_CONSTANT`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/base/constants.jl) | `8.314462618` | (J K-1 mol-1) | |
+| **Constant** | **Symbol** | **Value** | **Unit** | **Information** |
+| --- | --- | --- | --- | --- | 
+| Avogadro constant | [`AVOGADRO_CONSTANT`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/base/constants.jl) | `6.02214086e23` | (mol-1) | |
+| Boltzmann constant | [`BOLTZMANN_CONSTANT`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/base/constants.jl) | `1.380649e-23` | (J K-1) | |
+| Elementary charge | [`ELEMENTARY_CHARGE`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/base/constants.jl) | `1.602176634e-19` | (C) | |
+| Gravitational constant | [`GRAVITATIONAL_CONSTANT`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/base/constants.jl) | `6.67430e-11`$^1$ | (m3 kg-1 s-2) | Uncertainty: `0.00015e-11` (m3 kg-1 s-2) |
+| Planck constant | [`PLANCK_CONSTANT`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/base/constants.jl) | `6.62607015e-34` | (m2 kg s-1) | |
+| Stefan-Boltzmann constant | [`STEFAN_BOLTZMANN_CONSTANT`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/base/constants.jl) | `5.670374419e-8` | (W m-2 K-4) | |
+| Universal gas constant | [`UNIVERSAL_GAS_CONSTANT`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/base/constants.jl) | `8.314462618` | (J K-1 mol-1) | |
+
+$^1$: Uncertainty: `0.00015e-11` (m3 kg-1 s-2)
 
 
 # Atomic Masses
