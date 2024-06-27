@@ -58,7 +58,7 @@ x == GlobalCartesianPosition([LUNAR_RADIUS, 0, 0]) # true
 x == GlobalCartesianPosition(x) # true
 ```
 
-## Coordinate Transformation
+# Coordinate Transformation
 
 The true strength of the custom coordinates lies in their ability to transform between different coordinate types. The conversions are directly implemented in the outer constructors as well as in many functions. The true strength of the custom coordinates lies in their ability to transform between different coordinate types. The conversions are directly implemented in the outer constructors as well as in many functions relying on explicit coordinate systems. For example, one can convert a `GlobalCartesianPosition` to a `GlobalSphericalPosition` by calling the respective constructor: relying on explicit coordinate systems. For example, one can convert a `GlobalCartesianPosition` to a `GlobalSphericalPosition` by calling the respective constructor:
 
