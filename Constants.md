@@ -1,3 +1,5 @@
+This package has several constants defined, both implemented in the functional code base and provided to the user.
+
 # Physical Constants
 
 Values are taken from the [NIST CODATA database](https://physics.nist.gov/cuu/Constants/).
@@ -40,9 +42,7 @@ Values taken from https://nssdc.gsfc.nasa.gov/planetary/factsheet/asteroidfact.h
 | --- | --- | --- | --- |
 | Mass | [`CERES_MASS`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/ceres/constants.jl) | `9.393e20` | (kg) |
 | Mean radius | [`CERES_RADIUS`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/ceres/constants.jl) | `476e3` | (m) |
-| Length of day $^*$ | [`CERES_DAY`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/ceres/constants.jl) | `32666.40` | (s) |
-
-$^*$ _wrt. to the Sun, also "synodic period"._
+| Length of day (synodic) | [`CERES_DAY`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/ceres/constants.jl) | `32666.40` | (s) |
 
 ## Moon
 
@@ -52,11 +52,17 @@ Values taken from https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html.
 | --- | --- | --- | --- |
 | Mass | [`LUNAR_MASS`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/moon/constants.jl) | `7.346e22` | (kg) |
 | Volumetric mean radius | [`LUNAR_RADIUS`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/moon/constants.jl) | `1737400e0` | (m) |
-| Length of day $^*$ | [`LUNAR_DAY`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/moon/constants.jl) | `32666.40` | (s) |
-| Rotational period | [`LUNAR_ROTATIONAL_PERDIOD`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/moon/constants.jl) | `` | (s) |
-| Orbital period | [`LUNAR_ORBITAL_PERIOD`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/moon/constants.jl) | `` | (s) |
-| Surface gravitational acceleration | [`LUNAR_g0`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/moon/constants.jl) | `` | (m s-2) |
-
-$^*$ _wrt. to the Sun, also "synodic period"._
+| Length of day (synodic) | [`LUNAR_DAY`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/moon/constants.jl) | `2.55144300192e6` | (s) |
+| Rotational period | [`LUNAR_ROTATIONAL_PERDIOD`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/moon/constants.jl) | `2.36059488e6` | (s) |
+| Orbital period | [`LUNAR_ORBITAL_PERIOD`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/moon/constants.jl) | `2.36059488e6` | (s) |
+| Surface gravitational acceleration | [`LUNAR_g0`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/moon/constants.jl) | `1.6242654756205575` | (m s-2) |
 
 ## Mercury
+
+Values taken from https://nssdc.gsfc.nasa.gov/planetary/factsheet/mercuryfact.html.
+
+| **Constant** | **Symbol** | **Value** | **Unit** |
+| --- | --- | --- | --- |
+| Mass | [`MERCURY_MASS`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/mercury/constants.jl) | `3.3010e23` | (kg) |
+| Volumetric mean radius | [`MERCURY_RADIUS`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/mercury/constants.jl) | `2439.7e3` | (m) |
+| Length of day (synodic) | [`MERCURY_DAY`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/mercury/constants.jl) | `1.520136e7` | (s) |
