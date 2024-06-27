@@ -30,3 +30,9 @@ Note that this version may contain bugs and is not recommended for general use.
 
 [[Custom Coordinates]]   
 It gives an overview of the custom coordinates for positions and velocities, how to construct them, and how to use them.  
+
+
+
+| | |
+|---|-----------------------------------------------|
+| <a href="https://github.com/Smolkaa/ExESS.jl/wiki/Custom-Coordinates"><img src='https://github.com/Smolkaa/ExESS.jl/blob/main/res/exess-coords-icon.svg' alt="logo" align="left" width="75px" height="75px"></a> | [[Custom Coordinates]] </br> It gives an overview of the custom coordinates for positions and velocities, how to construct them, and how to use them.   |
