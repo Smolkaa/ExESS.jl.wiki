@@ -1,3 +1,3 @@
-`ExESS.jl` -- Version `v0.1.8` -- see [[CHANGELOG]] <br/>
+`ExESS.jl` -- Version `v0.1.9` -- see [[CHANGELOG]] <br/>
 **Alexander Smolka** -- a.smolka@tum.de <br/>
-_Last change: July 4, 2024_
+_Last change: July 5, 2024_
