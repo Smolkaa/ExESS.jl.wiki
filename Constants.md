@@ -1,4 +1,6 @@
-This package has several constants defined, both implemented in the functional code base and provided to the user.
+This package has several constants defined, both implemented in the functional code base and provided to the user. 
+
+Note that the defined constants are explicitly implemented as values only, i.e. without the corresponding unit, to be as light-weight as possible. This means that the user has to know the unit of the constants. Generally, all constants are given in standard SI units, and all functions that rely on these constants expect their standard SI units. 
 
 # Physical Constants
 
