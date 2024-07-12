@@ -1,7 +1,21 @@
 With temperature being one of the main drivers of exospheres, Maxwellian distributions 
 are a common way to describe velocity and energy distributions for thermal processes. The
 `ExESS.jl` package provides both Maxwell-Boltzmann distribution as well as flux-weighted 
-Maxwell-Boltzmann distributions for azimuth, elevation, speed, and velocity.
+Maxwell-Boltzmann distributions for azimuth, elevation, speed, and velocity:
+
+| Maxwell-Boltzmann Distributions | Type | Utility Functions |
+|:--------------------------------|:-----|:------------------|
+| Azimuth angle distribution | [`MBAzimuthDistribution`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/drivers/maxwellian.jl) | `cdf`, `pdf`, `rand`| 
+| Elevation angle distribution | [`MBElevationDistribution`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/drivers/maxwellian.jl) | `cdf`, `pdf`, `rand` | 
+| Speed distribution | [`MBSpeedDistribution`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/drivers/maxwellian.jl) | `cdf`, `mean`, `mode`, `pdf`, `rand`, `rms` | 
+| Velocity (3D) distribution | [`MBVelocityDistribution`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/drivers/maxwellian.jl) | `cdf`, `pdf`, `rand` | 
+
+| Maxwell-Boltzmann Flux Distributions | Type | Utility Functions |
+|:-------------------------------------|:-----|:------------------|
+| Azimuth angle distribution | [`MBFluxAzimuthDistribution`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/drivers/maxwellian.jl) | `cdf`, `pdf`, `rand`|
+| Elevation angle distribution | [`MBFluxElevationDistribution`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/drivers/maxwellian.jl) | `cdf`, `pdf`, `rand`|
+| Speed distribution | [`MBFluxSpeedDistribution`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/drivers/maxwellian.jl) | `cdf`, `mean`, `mode`, `pdf`, `rand`, `rms` | 
+| Velocity (3D) distribution | [`MBFluxVelocityDistribution`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/drivers/maxwellian.jl) | `cdf`, `pdf`, `rand`|
 
 ## Creating a Maxwellian Distribution
 
