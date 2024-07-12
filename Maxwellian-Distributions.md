@@ -7,7 +7,7 @@ Maxwell-Boltzmann distributions for azimuth, elevation, speed, and velocity.
 
 All Maxwellian distributions are created based on the temperature `T` and 
 the mass `m` of the particles. The temperature is given in Kelvin, and the mass is given in
-kilograms _(to convert particle masses from amu to kg, the utility function [`amu2kg`](@ref) can
+kilograms _(to convert particle masses from amu to kg, the utility function [`amu2kg`](https://github.com/Smolkaa/ExESS.jl/blob/bfbe56d325aa72bd17d4d057c855a64b3c9c6659/src/base/utils.jl) can
 be used)_.
 
 Here are some examples of the creation of Maxwellian distributions:
@@ -29,10 +29,8 @@ MBFluxVelocityDistribution(400, amu2kg(18))
 ## Sampling a distribution
 
 Every distribution can be sampled using the `rand` function from Julia's `Base` module.
-
-!!! note
-    Note that it is generally recommended to create the distribution inside of the `rand` 
-    call due to performance reasons.
+_Note that it is generally recommended to create the distribution inside of the `rand` 
+call due to performance reasons._
 
 ```julia
 julia> rand(MBAzimuthDistribution(300, amu2kg(4)))
@@ -48,7 +46,7 @@ julia> rand(MBFluxVelocityDistribution(400, amu2kg(18)))
 (61.420488942978906, 407.456963026752, 273.7524742509639)
 ```
 
-Please note that the velocity samples are returned in a local cartesian coordiante system.
+Please note that the velocity samples are returned using a local cartesian coordinate system.
 For more information on the respective coordinate systems, see the 
 [coordinates documentation](../base/coordinates.md). The `rand` call can also take a `Type` 
 argument as its first parameter which automatically converts the sample into the desired 
@@ -66,13 +64,5 @@ safety net for the user:
 ```julia
 julia> rand(GlobalCartesianVelocity, MBFluxVelocityDistribution(400, amu2kg(18)))
 ERROR: MethodError: no method matching rand(::Type{GlobalCartesianVelocity}, ::MBFluxVelocityDistribution{Float64})
-
-Closest candidates are:
-  rand(::Type{<:AbstractFloat}, ::ExESS.AbstractDistribution)
-   @ ExESS ~/repos/exess/gh.exess.jl/src/base/statistics.jl:61
-  rand(::Type{<:LocalCartesianVelocity}, ::Union{MBFluxVelocityDistribution, MBVelocityDistribution})
-   @ ExESS ~/repos/exess/gh.exess.jl/src/drivers/maxwellian.jl:268
-  rand(::Type{<:AbstractFloat}, ::Union{MBFluxVelocityDistribution, MBVelocityDistribution})
-   @ ExESS ~/repos/exess/gh.exess.jl/src/drivers/maxwellian.jl:267
   ...
 ```
