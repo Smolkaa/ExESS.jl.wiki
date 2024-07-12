@@ -17,6 +17,9 @@ Maxwell-Boltzmann distributions for azimuth, elevation, speed, and velocity:
 | Speed distribution | [`MBFluxSpeedDistribution`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/drivers/maxwellian.jl) | `cdf`, `mean`, `mode`, `pdf`, `rand`, `rms` | 
 | Velocity (3D) distribution | [`MBFluxVelocityDistribution`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/drivers/maxwellian.jl) | `cdf`, `pdf`, `rand`|
 
+The utility functions provide statistics functions that can readily be used for each individual probability distribution.
+
+
 ## Creating a Maxwellian Distribution
 
 All Maxwellian distributions are created based on the temperature `T` and 
