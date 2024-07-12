@@ -6,10 +6,8 @@ The function solves the differential equation of motion provided by the force mo
 julia> x0 = GlobalCartesianPosition(LUNAR_RADIUS, 0, 0)
 GlobalCartesianPosition{Float64}(1.7374e6, 0.0, 0.0)
 
-
 julia> v0 = GlobalCartesianVelocity(100, -100, 1000)
 GlobalCartesianVelocity{Float64}(100.0, -100.0, 1000.0)
-
 
 julia> traj = trajectory(x0, v0)
 retcode: Terminated
