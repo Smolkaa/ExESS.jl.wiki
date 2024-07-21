@@ -1,3 +1,3 @@
-### ExESS.jl
+**ExESS.jl**
 * [Home](Home)
 * [Getting Started]()
