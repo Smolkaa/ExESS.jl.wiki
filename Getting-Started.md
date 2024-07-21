@@ -1,1 +1,1 @@
-# Getting Started with `ExESS.j` 
+This page will provide a very short overview of the functionalities inside `ExESS.jl` by walking you step-by-step through a minimal tutorial of a 1D lunar helium exosphere simulation.
