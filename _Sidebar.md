@@ -8,5 +8,4 @@ ExESS.jl - Extraterrestrial Exosphere and Surface Simulations
   + [[Drivers]]  
     * [[Maxwellian-Distributions]]  
   + [[Trajectories]]  
-  + [[Grids]]  
-- [[CHANGELOG]]
+  + [[Grids]]
