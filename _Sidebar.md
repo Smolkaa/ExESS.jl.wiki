@@ -4,8 +4,8 @@ ExESS.jl - Extraterrestrial Exosphere and Surface Simulations
 - [**Getting Started**](Getting-Started)
 - **Manuals**  
   + [[Constants]]  
-  + [[Custom-Coordinates]]  
-  + [[Drivers]]  
-    * [[Maxwellian-Distributions]]  
-  + [[Trajectories]]  
+  + [Custom Coordinates](Custom-Coordinates)  
   + [[Grids]]
+  + [[Drivers]]
+    * [Maxwellian Distributions](Maxwellian-Distributions)
+  + [[Trajectories]]
