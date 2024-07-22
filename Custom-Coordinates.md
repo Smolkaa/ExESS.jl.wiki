@@ -20,7 +20,9 @@ In this instance, global coordinate systems originate in the center of the respe
 ```julia
 GlobalCartesianPosition(LUNAR_RADIUS, 0, 0) # subsolar point
 ```
-The global z-axis points towards positive longitude, and the global y-axis points towards positive latitude, completing the regular three-dimensional system. A spherical global system is based on the same principle, where the global angular arguments are zero at the subsolar points, resulting in
+The global z-axis points towards positive longitude, and the global y-axis points towards positive latitude, completing the regular three-dimensional system. 
+
+A spherical global system is based on the same principle, where the global angular arguments are zero at the subsolar points, resulting in
 ```julia
 GlobalSphericalPosition(LUNAR_RADIUS, 0, 0) # subsolar point
 ```
