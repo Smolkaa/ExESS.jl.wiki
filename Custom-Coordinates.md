@@ -16,7 +16,13 @@ ExESS
        └─ GlobalSphericalVelocity{T<:AbstractFloat}
 ```
 
-In this instance, global coordinate systems originate in the center of the respective central body of the exosphere, such as the Moon. While the orientation of the coordinate axes is not generally fixed for all applications, the library assumes that for cartesian systems, the global x-axis is pointing towards the subsolar point and, thus, the Sun. This means, for instance, that for a [`GlobalCartesianPosition`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/base/coordinates.jl), the subsolar point on the Moon is
+In this instance, global coordinate systems originate in the center of the respective central body of the exosphere, such as the Moon. While the orientation of the coordinate axes is not generally fixed for all applications, the library assumes that for cartesian systems, the global x-axis is pointing towards the subsolar point and, thus, the Sun. Mathematically, the position vector in the global cartesian reference frame is
+```math
+\vec{x} = \begin{bmatrix}
+    x \\ y \\ z
+\end{bmatrix} \qquad\text{with } x\in\mathbb{R},\; y\in\mathbb{R},\; z\in\mathbb{R}.
+```
+This means, for instance, that for a [`GlobalCartesianPosition`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/base/coordinates.jl), the subsolar point on the Moon is
 ```julia
 GlobalCartesianPosition(LUNAR_RADIUS, 0, 0) # subsolar point
 ```
