@@ -13,7 +13,7 @@ ExESS
     └─ AbstractVelocity
        ├─ GlobalCartesianVelocity{T<:AbstractFloat}
        ├─ LocalCartesianVelocity{T<:AbstractFloat}
-       └─ GlobalSphericalVelocity{T<:AbstractFloat}
+       └─ LocalSphericalVelocity{T<:AbstractFloat}
 ```
 
 In this instance, global coordinate systems originate in the center of the respective central body of the exosphere, such as the Moon. While the orientation of the coordinate axes is not generally fixed for all applications, the library assumes that for cartesian systems, the global x-axis is pointing towards the subsolar point and, thus, the Sun. Mathematically, the position vector in the global cartesian reference frame is
@@ -22,7 +22,7 @@ In this instance, global coordinate systems originate in the center of the respe
     x \\ y \\ z
 \end{bmatrix} \qquad\text{with } x\in\mathbb{R},\; y\in\mathbb{R},\; z\in\mathbb{R}.
 ```
-This means, for instance, that for a [`GlobalCartesianPosition`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/base/coordinates.jl), the subsolar point on the Moon is
+This means, for instance, that for a [`GlobalCartesianPosition`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/base/vectors.jl), the subsolar point on the Moon is
 ```julia
 GlobalCartesianPosition(LUNAR_RADIUS, 0, 0) # subsolar point
 ```
@@ -54,7 +54,7 @@ GlobalSphericalPosition(LUNAR_RADIUS, 0, 0)
 # velocity coordinates
 GlobalCartesianVelocity(100, 0, 0)
 LocalCartesianVelocity(0, 0, 100)
-GlobalSphericalVelocity(100, 0, 0)
+LocalSphericalVelocity(100, 0, 0)
 ```
 
 Please note that every constructor can also be called with a tuple, a vector, or a same-type custom coordinate as an argument:
@@ -79,35 +79,28 @@ The full list of currently implemented transformations for positional arguments 
 
 | From                                                                                               | To                                                                                                 | Implemented |
 |:---------------------------------------------------------------------------------------------------|:---------------------------------------------------------------------------------------------------|:-----------:|
-| [`GlobalCartesianPosition`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/base/coordinates.jl) | [`GlobalCartesianPosition`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/base/coordinates.jl) | ✓           |
-| [`GlobalCartesianPosition`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/base/coordinates.jl) | [`GlobalSphericalPosition`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/base/coordinates.jl) | ✓           |
-| [`GlobalCartesianPosition`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/base/coordinates.jl) | [`LocalCartesianPosition`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/base/coordinates.jl)  |             |
-| [`GlobalSphericalPosition`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/base/coordinates.jl) | [`GlobalCartesianPosition`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/base/coordinates.jl) | ✓           |
-| [`GlobalSphericalPosition`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/base/coordinates.jl) | [`GlobalSphericalPosition`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/base/coordinates.jl) | ✓           |
-| [`GlobalSphericalPosition`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/base/coordinates.jl) | [`LocalCartesianPosition`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/base/coordinates.jl)  |             |
-| [`LocalCartesianPosition`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/base/coordinates.jl)  | [`GlobalCartesianPosition`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/base/coordinates.jl) |             |
-| [`LocalCartesianPosition`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/base/coordinates.jl)  | [`GlobalSphericalPosition`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/base/coordinates.jl) |             |
-| [`LocalCartesianPosition`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/base/coordinates.jl)  | [`LocalCartesianPosition`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/base/coordinates.jl)  | ✓           |
+| [`GlobalCartesianPosition`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/base/vectors.jl)     | [`GlobalCartesianPosition`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/base/vectors.jl)     | ✓           |
+| [`GlobalCartesianPosition`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/base/vectors.jl)     | [`GlobalSphericalPosition`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/base/vectors.jl)     | ✓           |
+| [`GlobalCartesianPosition`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/base/vectors.jl)     | [`LocalCartesianPosition`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/base/vectors.jl)      |             |
+| [`GlobalSphericalPosition`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/base/vectors.jl)     | [`GlobalCartesianPosition`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/base/vectors.jl)     | ✓           |
+| [`GlobalSphericalPosition`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/base/vectors.jl)     | [`GlobalSphericalPosition`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/base/vectors.jl)     | ✓           |
+| [`GlobalSphericalPosition`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/base/vectors.jl)     | [`LocalCartesianPosition`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/base/vectors.jl)      |             |
+| [`LocalCartesianPosition`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/base/vectors.jl)      | [`GlobalCartesianPosition`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/base/vectors.jl)     |             |
+| [`LocalCartesianPosition`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/base/vectors.jl)      | [`GlobalSphericalPosition`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/base/vectors.jl)     |             |
+| [`LocalCartesianPosition`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/base/vectors.jl)      | [`LocalCartesianPosition`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/base/vectors.jl)      | ✓           |
 
 Please note that some transformations cannot be made without providing additional information to the conversion. For example, converting any local position into a global position already requires global knowledge of the center of the local coordinate system.
 
-For velocity vectors, one generally also needs to provide the position vector to convert between different coordinate systems. For example, to convert between a global cartesian and a global spherical velocity, one can call the respective constructor together with a positional argument:
-
-```julia
-gcv = GlobalCartesianVelocity(100, 100, 0)
-gsv = GlobalSphericalVelocity(GlobalCartesianPosition(LUNAR_RADIUS, 0, 0), gcv)
-```
-
-Based on all the available conversions between the position vectors, the positional argument can be applicable and convertable (generally, a global position is required). The full list of currently implemented transformations for velocity arguments is given in the table below:
+For velocity vectors, one generally also needs to provide the position vector to convert between different coordinate systems. Based on all the available conversions between the position vectors, the positional argument can be applicable and convertable (generally, a global position is required). The full list of currently implemented transformations for velocity arguments is given in the table below:
 
 | From                                                                                               | To                                                                                                 | Implemented |
 |:---------------------------------------------------------------------------------------------------|:---------------------------------------------------------------------------------------------------|:-----------:|
-| [`GlobalCartesianVelocity`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/base/coordinates.jl) | [`GlobalCartesianVelocity`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/base/coordinates.jl) | ✓           |
-| [`GlobalCartesianVelocity`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/base/coordinates.jl) | [`GlobalSphericalVelocity`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/base/coordinates.jl) | ✓           |
-| [`GlobalCartesianVelocity`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/base/coordinates.jl) | [`LocalCartesianVelocity`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/base/coordinates.jl)  | ✓           |
-| [`GlobalSphericalVelocity`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/base/coordinates.jl) | [`GlobalCartesianVelocity`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/base/coordinates.jl) | ✓           |
-| [`GlobalSphericalVelocity`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/base/coordinates.jl) | [`GlobalSphericalVelocity`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/base/coordinates.jl) | ✓           |
-| [`GlobalSphericalVelocity`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/base/coordinates.jl) | [`LocalCartesianVelocity`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/base/coordinates.jl)  | ✓           |
-| [`LocalCartesianVelocity`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/base/coordinates.jl)  | [`GlobalCartesianVelocity`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/base/coordinates.jl) | ✓           |
-| [`LocalCartesianVelocity`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/base/coordinates.jl)  | [`GlobalSphericalVelocity`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/base/coordinates.jl) | ✓           |
-| [`LocalCartesianVelocity`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/base/coordinates.jl)  | [`LocalCartesianVelocity`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/base/coordinates.jl)  | ✓           |
+| [`GlobalCartesianVelocity`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/base/vectors.jl)     | [`GlobalCartesianVelocity`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/base/vectors.jl)     | ✓           |
+| [`GlobalCartesianVelocity`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/base/vectors.jl)     | [`LocalSphericalVelocity`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/base/vectors.jl)      | ✓           |
+| [`GlobalCartesianVelocity`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/base/vectors.jl)     | [`LocalCartesianVelocity`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/base/vectors.jl)      | ✓           |
+| [`LocalSphericalVelocity`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/base/vectors.jl)      | [`GlobalCartesianVelocity`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/base/vectors.jl)     | ✓           |
+| [`LocalSphericalVelocity`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/base/vectors.jl)      | [`LocalSphericalVelocity`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/base/vectors.jl)      | ✓           |
+| [`LocalSphericalVelocity`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/base/vectors.jl)      | [`LocalCartesianVelocity`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/base/vectors.jl)      | ✓           |
+| [`LocalCartesianVelocity`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/base/vectors.jl)      | [`GlobalCartesianVelocity`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/base/vectors.jl)     | ✓           |
+| [`LocalCartesianVelocity`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/base/vectors.jl)      | [`LocalSphericalVelocity`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/base/vectors.jl)      | ✓           |
+| [`LocalCartesianVelocity`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/base/vectors.jl)      | [`LocalCartesianVelocity`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/base/vectors.jl)      | ✓           |
