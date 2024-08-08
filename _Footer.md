@@ -1,3 +1,1 @@
-`ExESS.jl` -- Version `v0.1.10` -- see [[CHANGELOG]] <br/>
-**Alexander Smolka** -- a.smolka@tum.de <br/>
-_Last change: August 05, 2024_
+[`ExESS.jl - v0.1.10`](CHANGELOG) +++ **Alexander Smolka**, a.smolka@tum.de +++ Last change: August 05, 2024
