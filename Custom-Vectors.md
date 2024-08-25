@@ -15,24 +15,79 @@ ExESS
        ├─ LocalCartesianVelocity{T<:AbstractFloat}
        └─ LocalSphericalVelocity{T<:AbstractFloat}
 ```
+Generally, cartesian vectors, $\vec{x}$, are defined as
+```math
+\vec{x} = \begin{bmatrix}
+    x \\ y \\ z
+\end{bmatrix} \qquad\text{with } x\in\mathbb{R},\; y\in\mathbb{R},\; z\in\mathbb{R},
+```
+while spherical vectors, $\vec{r}$, are defined as
+```math
+\vec{r} = \begin{bmatrix}
+    r \\ \vartheta \\ \varphi
+\end{bmatrix} \qquad\text{with } r\in\mathbb{R}^+,\;\vartheta\in\left[-\pi,\pi\right),\;\varphi\in\left[-\frac{\pi}{2},\frac{\pi}{2}\right).
+```
 
-In this instance, global coordinate systems originate in the center of the respective central body of the exosphere, such as the Moon. While the orientation of the vector axes is not generally fixed for all applications, the library assumes that for cartesian systems, the global x-axis is pointing towards the subsolar point and, thus, the Sun. Mathematically, the position vector in the global cartesian reference frame is
+# Position Vectors
+
+## `GlobalCartesianPosition`
+
+While the origin and orientation of the global cartesian coordinate system are not fixed, the `ExESS.jl` library assumes the following origin and orientation for [`GlobalCartesianPosition`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/base/vectors.jl)'s:
+* origin: center of the central body
+* x-axis: towards the subsolar point
+* y-axis: towards east / positive longitude
+* z-axis: towards north / positive latitude
+
+This means, for instance, that for a [`GlobalCartesianPosition`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/base/vectors.jl), the subsolar point on the Moon is
+```julia
+GlobalCartesianPosition(LUNAR_RADIUS, 0, 0) # subsolar point
+```
+
+A [`GlobalSphericalPosition`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/base/vectors.jl) can be easily transformed into a [`GlobalCartesianPosition`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/base/vectors.jl) by calling the respective constructor:
+```julia
+GlobalCartesianPosition(GlobalSphericalPosition(LUNAR_RADIUS, 0, 0)) # subsolar point
+```
+
+## `LocalCartesianPosition`
+
+## `GlobalSphericalPosition`
+
+
+
+# Velocity Vectors
+
+## `GlobalCartesianVelocity`
+
+## `LocalCartesianVelocity`
+
+## `LocalSphericalVelocity`
+
+---
+
+<!-- In this instance, global coordinate systems originate in the center of the respective central body of the exosphere, such as the Moon. While the orientation of the vector axes is not generally fixed for all applications, the library assumes that for cartesian systems, the global x-axis is pointing towards the subsolar point and, thus, the Sun. Mathematically, the position vector in the global cartesian reference frame is
 ```math
 \vec{x} = \begin{bmatrix}
     x \\ y \\ z
 \end{bmatrix} \qquad\text{with } x\in\mathbb{R},\; y\in\mathbb{R},\; z\in\mathbb{R}.
 ```
+
+```math
+\vec{r} = \begin{bmatrix}
+    r \\ \vartheta \\ \varphi
+\end{bmatrix} \qquad\text{with } r\in\mathbb{R}^+,\;\vartheta\in\left[-\pi,\pi\right),\;\varphi\in\left[-\frac{\pi}{2},\frac{\pi}{2}\right).
+```
+
 This means, for instance, that for a [`GlobalCartesianPosition`](https://github.com/Smolkaa/ExESS.jl/blob/main/src/base/vectors.jl), the subsolar point on the Moon is
 ```julia
 GlobalCartesianPosition(LUNAR_RADIUS, 0, 0) # subsolar point
 ```
-The global z-axis points towards positive longitude, and the global y-axis points towards positive latitude, completing the regular three-dimensional system. 
+The global z-axis points towards positive longitude, and the global y-axis points towards positive latitude, completing the regular three-dimensional system.
 
 A spherical global system is based on the same principle, where the global angular arguments are zero at the subsolar points, resulting in
 ```julia
 GlobalSphericalPosition(LUNAR_RADIUS, 0, 0) # subsolar point
 ```
-The global azimuth angle rotates around the positive longitude, and the global zenith angle rotates with the positive latitude. In terms of global velocities, their coordinate systems are identical to the ones described above. 
+The global azimuth angle rotates around the positive longitude, and the global zenith angle rotates with the positive latitude. In terms of global velocities, their coordinate systems are identical to the ones described above.
 
 As their name suggests, local coordinate systems originate at a specific point in three-dimensional space. From this origin, the local cartesian system can be constructed as follows. The x-axis points towards positive longitude (usually east), the y-axis points towards positive latitude (usually north), and the z-axis extends the line from the local origin to the center of the central body. Thus, at the subsolar point, the following two velocities would be identical:
 ```julia
@@ -107,4 +162,4 @@ For velocity vectors, one generally also needs to provide the position vector to
 
 ## Utility Functions & Extensions
 
-Additionally, the package comes with a variety of utility functions and extensions of other packages that allow the use of the vectors in other algebraic contexts.
+Additionally, the package comes with a variety of utility functions and extensions of other packages that allow the use of the vectors in other algebraic contexts. -->
