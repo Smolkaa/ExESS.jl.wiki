@@ -29,7 +29,7 @@ Note that this version may contain bugs and is not recommended for general use.
 
 ## Manuals
 
-The following list contains all the manuals for the usage of the `ExESS.jl` package. Click on the link or the respective icon to reach the manual. For an in-depth documentation of individual functions, the user is referred to the docstrings, accessible by `julia> ]`.
+The following list contains all the manuals for the usage of the `ExESS.jl` package. Click on the link or the respective icon to reach the manual. For an in-depth documentation of individual functions, the user is referred to the docstrings, accessible by `julia> ? <constant/function/type/...>`.
 
 | **Link** | **Description** |
 | --- | -----------------------------------------------------------------------------| 
