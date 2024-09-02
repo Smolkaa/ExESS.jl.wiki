@@ -21,7 +21,7 @@ This grid type is a specialized grid, which assumes equatorial symmetry. Thus, t
 grid = Spherical2DGrid(r, N_lon, N_lat; lonrange=(-pi/2, 3*pi/4), latmax=0.4*pi)
 ```
 
-### Notes
+# Notes
 
 * The usage of `BigFloat` types in the grid generation is generally discouraged as it can lead to wrong range checks and unexpected behaviour of the `coord2idx` function. Generally, a floating type of `Float32` is sufficient for all global discretizations.
 * Nonetheless, numerical round-offs can sometimes lead to incorrect index calculations in `coord2idx` for positions extremely close to element borders
