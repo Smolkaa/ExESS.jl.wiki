@@ -1,3 +1,41 @@
+## v0.1.11 (2024/10/08)
+
+- BUGFIX: `landing_position` and `time_of_flight` functions in `trajectory.jl` now handle
+  special velocity cases (vertical, horizontal, zero, and negative) correctly and not return
+  `NaN` values anymore
+- HOUSEKEEPING: lunar surface temperature functions
+  - unified format, docstrings, and typesetting
+  - fixed `lunar_surface_temperatures_DIVINER_avg` to correctly access the data
+- HOUSEKEEPING & BUGFIX: renamed `coordinates` to `vectors` in tests and fixed the cartesian
+  rotation functions, which previously rotated in the wrong direction
+    - added tests for the cartesian rotation functions
+- FEATURE: added `lonrange` and `latrange` keywords to `Spherical3DGrid`s to have partial
+  partial three-dimensional grids
+    - added tests for three-dimensional spherical grids
+    - housekeeping for all grids: docstrings, renamings, etc.
+
+
+## v0.1.10 (2024/08/26)
+
+- BUGFIX of `coord2idx` for `Spherical2DGrid_EqSim` and `Spherical2DGrid_Reduced_Eqsim`, 
+  which now correctly mirrors the latitude values onto the northern hemisphere and does not
+  clip it to the equator anymore
+- BUGFIX of `coord2idx` to also correctly handle boundary cases close to `pi` and `-pi`
+- renamed `coordinates/` to `vectors/` to clarify the notation
+  - also renamed `AbstractCoordinate` to `AbstractEVector`, which is short for "abtract
+    ExESS vector" and should not be confused with the `AbstractVector` type
+- removed the `GlobalSphericalVelocity` type as it was never used and wrongly defined, based
+  on the new vector/coordinate definitions and notations
+- added new velocity type `LocalSphericalVelocity`
+  - edited `maxwellian`s to use the new velocity type in sampler function
+- removed the local cartesian 3d grid type (reverted into the private repo)
+- added `Statistics.mean` extension for Maxwellian elevation distributions
+- changed `MBVelocityDistribution` to be strictly positive in upwards (z) direction
+- added partial grid functionality to `Spherical2DGrid` types through additional
+  keywords `longrange` and `latrange`
+- renamed `theta` and `phi` to `lon` and `lat` in grids for consistency and differentiation
+  from spherical vectors
+
 ## v0.1.9 (2024/07/05)
 
 - added `pclamp` utility function
