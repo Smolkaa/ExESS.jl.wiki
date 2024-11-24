@@ -122,3 +122,38 @@ x_gs = GlobalSphericalPosition(x_gc)
 ## Utility Functions
 
 The library provides utility functions for vector algebra, transformations, and extensions to other libraries like `LinearAlgebra`. These functions allow seamless integration of custom vectors into broader applications.
+
+## Getting Started Example
+
+Here’s a simple example to demonstrate how to use custom vector types and utility functions:
+
+```julia
+using ExESS
+
+# Define two global Cartesian positions
+pos1 = GlobalCartesianPosition(1.0, 0.0, 0.0)
+pos2 = GlobalCartesianPosition(0.0, 1.0, 0.0)
+
+# Compute the distance between the two positions
+distance = norm(pos1 - pos2) # √2
+
+# Normalize a vector
+normalized_pos1 = normalize(pos1) # GlobalCartesianPosition(1.0, 0.0, 0.0)
+
+# Define two global velocity vectors
+vel1 = GlobalCartesianVelocity(2.0, 0.0, 0.0)
+vel2 = GlobalCartesianVelocity(0.0, 3.0, 0.0)
+
+# Compute the dot product of the velocity vectors
+dot_product = dot(vel1, vel2) # 0.0
+
+# Compute the cross product of the velocity vectors
+cross_product = cross(vel1, vel2) # GlobalCartesianVelocity(0.0, 0.0, 6.0)
+
+println("Distance between positions: ", distance)
+println("Normalized position: ", normalized_pos1)
+println("Dot product of velocities: ", dot_product)
+println("Cross product of velocities: ", cross_product)
+```
+
+This example introduces the basics of using custom vector types and leveraging utility functions for computations.
