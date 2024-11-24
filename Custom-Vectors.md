@@ -98,30 +98,14 @@ Example:
 LocalSphericalVelocity(50, 0, 0) # Radial velocity of 50 m/s
 ```
 
-## Constructors
-
-Each vector type can be created using the respective constructor. Inputs can be scalars, tuples, arrays, or other vectors of the same type. For example:
-```julia
-x = GlobalCartesianPosition(LUNAR_RADIUS, 0, 0)
-x == GlobalCartesianPosition((LUNAR_RADIUS, 0, 0)) # true
-x == GlobalCartesianPosition([LUNAR_RADIUS, 0, 0]) # true
-x == GlobalCartesianPosition(x) # true
-```
-
-## Coordinate System Transformations
-
-Custom vectors in `ExESS.jl` support transformations between different coordinate systems. Transformations are implemented in constructors and utility functions.
-
-Example:
-```julia
-x_gc = GlobalCartesianPosition(1/sqrt(2) * LUNAR_RADIUS, 1/sqrt(2) * LUNAR_RADIUS, 0)
-x_gs = GlobalSphericalPosition(x_gc)
-```
-
-
-## Utility Functions
+## Utility & Extension Functions
 
 The library provides utility functions for vector algebra, transformations, and extensions to other libraries like `LinearAlgebra`. These functions allow seamless integration of custom vectors into broader applications.
+* `azimuth`, `elevation`, `zenith`: Calculates the respective angle of the vector.
+* `speed`: Calculates the speed of a velocity vector.
+* `rotate_x`, `rotate_y`, `rotate_z`: Rotates the cartesian vectors around the respective axis.
+* `Base`-Extensions: `+`, `-`, `*`, `/`, `eltype`, `isapprox`, `isequal`, `length` (always `3`), `size` (always `(3,)`), `Tuple` (converts the custom vector to a Tuple), `vec` (converts the custom vector to a base vector)
+* `LinearAlgebra`-Extensions: `dot`, `norm` (which also includes `normalize`)
 
 ## Getting Started Example
 
