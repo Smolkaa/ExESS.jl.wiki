@@ -1,1 +1,1 @@
-[`ExESS.jl - v0.1.11`](CHANGELOG) +++ **Alexander Peschel**, a.peschel@tum.de +++ Last change: November 24, 2024
+[`ExESS.jl - v0.1.12`](CHANGELOG) +++ **Alexander Peschel**, a.peschel@tum.de +++ Last change: May 11, 2025
