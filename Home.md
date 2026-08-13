@@ -26,7 +26,6 @@ New users should start with **[[Getting Started]]**.
 | **[[Grids]]** | Spherical surface and volume grids |
 | **[[Planetary Models and Constants]]** | Moon, Mercury, and Ceres |
 | **[[Utilities and Reference]]** | Constants, conversions, geometry, and miscellaneous functions |
-| **[[Migration Guide]]** | Important API changes from older versions |
 
 ## Units
 

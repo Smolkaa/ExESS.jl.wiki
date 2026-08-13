@@ -11,8 +11,6 @@
 - [[Planetary Models and Constants]]
 - [[Utilities and Reference]]
 
-**Other**
-- [[Migration Guide]]
 
 ---
 
