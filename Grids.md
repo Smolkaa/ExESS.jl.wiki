@@ -1,27 +1,118 @@
-Several types of grids are defined in `ExESS.jl`, used to create discretizations of commonly used geometries. One of the main types of geometries is the sphere, which is typically used to describe a planetary body.
+# Grids
 
-# Spherical Grids
+ExESS provides spherical surface grids and spherical volume grids. Grid coordinates are stored as `GlobalSphericalPosition`.
 
-## `Spherical2DGrid`
+## Common functions
 
-This is the default two-dimensional grid to discretize a spherical surface. It puts a regular grid over the sphere's surface with radius, `r`, number of longitudinal elements `N_lon`, and number of latitudinal elements, `N_lat`:
+| Function | Description |
+|---|---|
+| `coords(grid)` | Grid coordinates |
+| `areas(grid)` | Cell surface/base areas |
+| `volumes(grid)` | Cell volumes where defined |
+| `surfacecoords(grid)` | Coordinates on the surface layer |
+| `coord2idx(grid, ...)` | Convert a coordinate to a grid index |
+| `mapgrid(x, grid1, grid2)` | Map values between grids without interpolation |
+
+Grid objects can also be called by index:
+
 ```julia
-r, N_lon, N_lat = LUNAR_RADIUS, 90, 45
-grid = Spherical2DGrid(r, N_lon, N_lat)
-```
-Additionally, the user can provide a longitude and latitude range as `lonrange=...`, and `latrange=...`, which puts limits to the two angular variables:
-```julia
-grid = Spherical2DGrid(r, N_lon, N_lat; lonrange=(-pi/2, 3*pi/4), latrange=(0, 0.1))
-```
-
-## `Spherical2DGrid_EqSim`
-
-This grid type is a specialized grid, which assumes equatorial symmetry. Thus, the grid only discretizes the upper half of the sphere. The latitude range is subsequently limited to `(0, pi/2)`, naturally. The type is created identically as `Spherical2DGrid`, with the exception of the key-word argument for the latitudinal range. For this it accepts `latmax=...` and always keeps the lower limit at zero.
-```julia
-grid = Spherical2DGrid(r, N_lon, N_lat; lonrange=(-pi/2, 3*pi/4), latmax=0.4*pi)
+grid(i)
 ```
 
-# Notes
+## 2-D spherical grids
 
-* The usage of `BigFloat` types in the grid generation is generally discouraged as it can lead to wrong range checks and unexpected behaviour of the `coord2idx` function. Generally, a floating type of `Float32` is sufficient for all global discretizations.
-* Nonetheless, numerical round-offs can sometimes lead to incorrect index calculations in `coord2idx` for positions extremely close to element borders
+### `Spherical2DGrid`
+
+Regular longitude-latitude grid:
+
+```julia
+grid = Spherical2DGrid(
+    LUNAR_RADIUS,
+    72,
+    36;
+    lonrange=(-pi, pi),
+    latrange=(-pi/2, pi/2),
+)
+```
+
+```julia
+length(grid)
+coords(grid)
+areas(grid)
+
+i = coord2idx(grid, 0.0, 0.0)
+x = grid(i)
+```
+
+### Other 2-D grids
+
+| Type | Description |
+|---|---|
+| `Spherical2DGrid_EqSim` | Equatorially symmetric structured grid |
+| `Spherical2DGrid_Reduced` | Reduced longitude resolution toward the poles |
+| `Spherical2DGrid_Reduced_EqSim` | Reduced grid with equatorial symmetry |
+| `Spherical2DGrid_Spiral` | Spiral/Fibonacci-style spherical grid |
+| `Spherical2DGrid_HEALPix` | HEALPix-style equal-area grid |
+
+Typical constructors:
+
+```julia
+Spherical2DGrid_EqSim(r, N_lon, N_lat; latmax=pi/2)
+
+Spherical2DGrid_Reduced(r, N_lat)
+Spherical2DGrid_Reduced_EqSim(r, N_lat; latmax=pi/2)
+
+Spherical2DGrid_Spiral(r, N)
+Spherical2DGrid_HEALPix(r, k)
+```
+
+For `Spherical2DGrid_HEALPix`, the number of cells is `12k^2`.
+
+## 3-D spherical grids
+
+### `Spherical3DGrid`
+
+```julia
+grid = Spherical3DGrid(
+    LUNAR_RADIUS,
+    [1e3, 5e3, 10e3],
+    36,
+    18,
+)
+```
+
+The height vector defines radial cell layers.
+
+```julia
+coords(grid)
+areas(grid)
+volumes(grid)
+surfacecoords(grid)
+```
+
+Other 3-D variants:
+
+| Type | Description |
+|---|---|
+| `Spherical3DGrid_EqSim` | Equatorially symmetric |
+| `Spherical3DGrid_Reduced` | Reduced longitude resolution |
+| `Spherical3DGrid_Reduced_EqSim` | Reduced and equatorially symmetric |
+
+## Map values between grids
+
+```julia
+values2 = mapgrid(values1, grid1, grid2)
+```
+
+`mapgrid` uses grid-index lookup and does not interpolate between cells.
+
+## Use grids with model functions
+
+Many surface functions accept a grid directly:
+
+```julia
+grid = Spherical2DGrid(LUNAR_RADIUS, 72, 36)
+
+T = lunar_surface_temperatures_HURLEY2015(grid)
+alpha = solar_incidence_angle(grid)
+```

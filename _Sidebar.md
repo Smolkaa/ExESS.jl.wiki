@@ -1,11 +1,19 @@
-ExESS.jl - Extraterrestrial Exosphere and Surface Simulations  
+**ExESS.jl**
 
-- [**Home**](Home)
-- [**Getting Started**](Getting-Started)
-- **Manuals**  
-  + [[Constants]]  
-  + [Custom Vectors](Custom-Vectors)  
-  + [[Grids]]
-  + [[Drivers]]
-    * [Maxwellian Distributions](Maxwellian-Distributions)
-  + [[Trajectories]]
+- [[Home]]
+- [[Getting Started]]
+
+**API**
+- [[Coordinates and Conventions]]
+- [[Trajectories]]
+- [[Drivers and Distributions]]
+- [[Grids]]
+- [[Planetary Models and Constants]]
+- [[Utilities and Reference]]
+
+**Other**
+- [[Migration Guide]]
+
+---
+
+[Repository](https://github.com/Smolkaa/ExESS.jl)
