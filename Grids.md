@@ -115,6 +115,43 @@ T = lunar_surface_temperatures_HURLEY2015(grid)
 alpha = solar_incidence_angle(grid)
 ```
 
+## Residence-time accumulation
+
+In a Monte Carlo exosphere model, the grid is usually a **diagnostic mesh** rather than part of the trajectory integrator. A simple steady-state estimator accumulates how long simulated particles spend in each cell.
+
+```julia
+grid = Spherical3DGrid_Reduced_EqSim(
+    LUNAR_RADIUS,
+    5e3:5e3:50e3,
+    23,
+)
+
+tf = sol.t[end]
+dtsample = 5.0
+Nsamples = max(1, ceil(Int, tf / dtsample))
+
+t = sort(rand(Nsamples)) * tf
+dt = vcat(t[1], diff(t))
+X = GlobalSphericalPosition(sol, t)
+
+residence_time = zeros(length(grid))
+
+for (x, Δt) in zip(X, dt)
+    idx = coord2idx(grid, x)
+    idx == 0 && continue
+    residence_time[idx] += Δt
+end
+
+relative_density = residence_time ./ volumes(grid)
+```
+
+`residence_time` has units of particle-seconds for one simulated particle. Dividing by cell volume gives a relative density contribution. A physical number density additionally requires normalization by the particle source rate and by the number or statistical weight of simulated particles.
+
+This residence-time approach follows the same numerical idea used in the minimal lunar-helium simulation, where trajectory samples are converted to grid indices and weighted by their represented time intervals.
+
+For a general introduction to Monte Carlo methods, see [Barbu & Zhu (2020), *Monte Carlo Methods*](https://doi.org/10.1007/978-981-13-2971-5). For lunar-exosphere applications, see [Grava et al. (2015)](https://doi.org/10.1016/j.icarus.2014.09.029).
+
+
 ## API reference
 
 The entries below reproduce the source docstrings for the API used on this page.

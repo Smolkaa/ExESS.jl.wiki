@@ -91,7 +91,7 @@ local_solar_incidence_angle(lon, lat, slope, az, decl)
 
 Adds local surface slope, slope azimuth, and optionally solar declination.
 
-References include Duffie & Beckman (2013) and Gallinger et al. (2024), DOI: `10.3847/psj/ad84e3`.
+References include Duffie & Beckman (2013) and [Gallinger et al. (2024)](https://doi.org/10.3847/PSJ/ad84e3).
 
 ## Chamberlain 1963 projection
 
@@ -122,7 +122,14 @@ f = projection_CHAMBERLAIN1963(
 
 Reference:
 
-- Chamberlain, J. W. (1963), *Planetary coronae and atmospheric evaporation*.
+- [Chamberlain, J. W. (1963), *Planetary Coronae and Atmospheric Evaporation*](https://doi.org/10.1016/0032-0633(63)90122-3).
+
+
+
+The solar-incidence functions are useful whenever a model depends on illumination, for example surface heating, photon-driven release, or a simple shadow-dependent loss model. Their physical interpretation depends on the chosen reference frame and illumination geometry.
+
+`projection_CHAMBERLAIN1963` provides a compact literature-based radial exosphere projection. It is useful as an analytic model or comparison quantity; particle-resolved Monte Carlo simulations instead obtain spatial structure by sampling individual trajectories.
+
 
 ## Julia help mode
 

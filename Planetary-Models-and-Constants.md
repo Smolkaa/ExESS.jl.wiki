@@ -34,7 +34,7 @@ T = lunar_surface_temperatures_DIVINER(0.0, 0.2, -0.1)
 
 Reference:
 
-- Williams et al. (2017), Icarus 283, 300–325. DOI: `10.1016/j.icarus.2016.08.012`.
+- [Williams et al. (2017), *The Global Surface Temperatures of the Moon as Measured by the Diviner Lunar Radiometer Experiment*](https://doi.org/10.1016/j.icarus.2016.08.012).
 
 ### Average Diviner surface temperatures
 
@@ -71,7 +71,7 @@ lunar_surface_temperatures_HURLEY2015(grid)
 
 Reference:
 
-- Hurley et al. (2015), Icarus. DOI: `10.1016/j.icarus.2014.08.043`.
+- [Hurley et al. (2015), *An Analytic Function of Lunar Surface Temperature for Exospheric Modeling*](https://doi.org/10.1016/j.icarus.2014.08.043).
 
 ## Mercury
 
@@ -125,6 +125,35 @@ References include Butler (1997) and Leblanc et al. (2003).
 ```julia
 v_esc = escape_velocity(CERES_RADIUS, CERES_MASS)
 ```
+
+## Surface temperature and particle launch
+
+For thermally released particles, the surface temperature sets the characteristic kinetic-energy scale. This makes the temperature models directly useful when constructing launch conditions:
+
+```julia
+m = amu2kg(AMU_He)
+x0 = GlobalSphericalPosition(LUNAR_RADIUS, 0.2, -0.1)
+
+T = lunar_surface_temperatures_HURLEY2015(x0)
+v0 = rand(LocalCartesianVelocity, MBFluxVelocityDistribution(T, m))
+```
+
+The same pattern can be applied to a grid to pre-compute a spatial temperature field:
+
+```julia
+grid = Spherical2DGrid(LUNAR_RADIUS, 72, 36)
+T_surface = lunar_surface_temperatures_HURLEY2015(grid)
+```
+
+The available temperature functions represent different data products or literature parameterizations rather than interchangeable physical assumptions. Select the model appropriate to the simulation and cite its source.
+
+Useful references include:
+
+- [Williams et al. (2017)](https://doi.org/10.1016/j.icarus.2016.08.012) for Diviner-derived lunar surface temperatures.
+- [Crider & Vondrak (2002)](https://doi.org/10.1016/S0273-1177(02)00493-3) and [Butler (1997)](https://doi.org/10.1029/97JE01347) for the Crider/Butler-style analytic formulation and volatile migration context.
+- [Hurley et al. (2015)](https://doi.org/10.1016/j.icarus.2014.08.043) for the analytic lunar temperature model.
+- [Leblanc & Johnson (2003)](https://doi.org/10.1016/S0019-1035(03)00147-7) for Mercury sodium-exosphere modeling context.
+
 
 ## API reference
 

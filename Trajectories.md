@@ -1,4 +1,6 @@
-ExESS provides numerical trajectory integration and several analytic ballistic helpers.
+ExESS provides numerical trajectory integration and analytic ballistic helpers. Particle trajectories are central to many exosphere models because they connect surface launch conditions to transport, escape, and redistribution.
+
+For a collisionless particle, the acceleration determines the path between interactions. A Monte Carlo model can then sample that path to estimate residence time or density in a spatial grid.
 
 ## Numerical trajectory integration
 
@@ -27,9 +29,7 @@ Important keyword arguments:
 | `rmax` | `1e9` | Outer radial boundary [m] |
 | `tspan` | `(0f0, 1f10)` | Integration interval [s] |
 
-Additional keyword arguments are passed to the SciML solver.
-
-The integration stops at `rmin`, `rmax`, or the end of `tspan`.
+Additional keyword arguments are passed to the SciML solver. The integration stops at `rmin`, `rmax`, or the end of `tspan`.
 
 ### Read the solution
 
@@ -44,13 +44,38 @@ LocalCartesianVelocity(sol, t)
 
 A vector of times is also accepted.
 
+## Sampling a trajectory
+
+Because the returned solution is interpolatable, it can be sampled independently of the internal ODE solver steps:
+
+```julia
+tf = sol.t[end]
+t = collect(range(0.0, tf, length=200))
+
+X = GlobalSphericalPosition(sol, t)
+V = LocalCartesianVelocity(sol, t)
+```
+
+For residence-time accumulation, random times can be useful:
+
+```julia
+dtsample = 5.0
+Nsamples = max(1, ceil(Int, tf / dtsample))
+
+t = sort(rand(Nsamples)) * tf
+dt = vcat(t[1], diff(t))
+X = GlobalSphericalPosition(sol, t)
+```
+
+The pair `(X[i], dt[i])` can be interpreted as a sampled position and its represented residence time. See **[[Grids]]** for a minimal grid-accumulation example.
+
 ## Central gravity
 
 ```julia
 ddx_gravity(x; m=LUNAR_MASS)
 ```
 
-Central gravitational acceleration:
+Central gravitational acceleration is
 
 $$
 \mathbf a(\mathbf r)
@@ -58,7 +83,7 @@ $$
 -\frac{GM}{|\mathbf r|^3}\mathbf r.
 $$
 
-Example:
+Example for Mercury:
 
 ```julia
 a = ddx_gravity(
@@ -86,11 +111,13 @@ sol = trajectory(
 landing_position(x0, v0; m=LUNAR_MASS)
 ```
 
-Calculates the landing position for a gravity-only ballistic trajectory.
+Calculates the next landing position for a gravity-only ballistic hop.
 
 ```julia
 x1 = landing_position(x0, v0)
 ```
+
+For a surface-bounded exosphere, repeated launch → flight → landing cycles provide a simple description of ballistic migration across the surface.
 
 ## Ballistic time of flight
 
@@ -98,11 +125,13 @@ x1 = landing_position(x0, v0)
 time_of_flight(x0, v0; m=LUNAR_MASS)
 ```
 
-Returns the ballistic flight time [s].
+Returns the ballistic flight time [s]:
 
 ```julia
 tof = time_of_flight(x0, v0)
 ```
+
+The flight time is useful for residence-time weighting and for evaluating time-dependent loss probabilities.
 
 ## Escape velocity
 
@@ -126,18 +155,20 @@ v_esc = escape_velocity(LUNAR_RADIUS, LUNAR_MASS)
 scale_height(T, m; R=LUNAR_RADIUS, M=LUNAR_MASS)
 ```
 
-Returns the thermal scale height for temperature `T` and particle mass `m`.
+Returns the thermal scale height for temperature `T` and particle mass `m`:
 
 ```julia
 H = scale_height(300.0, amu2kg(4.0))
 ```
 
-## References
+The scale height is a useful characteristic length for comparing the thermal energy of a species with the gravitational potential, although a collisionless exosphere is not generally described by a single hydrostatic scale height.
 
-The analytic ballistic functions follow formulations used in planetary-exosphere literature, including:
+## Further reading
 
-- Butler, B. J. (1997), *The migration of volatiles on the surfaces of Mercury and the Moon*. DOI: `10.1029/97JE01347`.
-- Kegerreis et al. (2017), *Evidence for a localized source of the argon in the lunar exosphere*.
+- [Chamberlain (1963), *Planetary Coronae and Atmospheric Evaporation*](https://doi.org/10.1016/0032-0633(63)90122-3).
+- [Butler (1997), *The Migration of Volatiles on the Surfaces of Mercury and the Moon*](https://doi.org/10.1029/97JE01347).
+- [Kegerreis et al. (2017), *Evidence for a Localized Source of the Argon in the Lunar Exosphere*](https://doi.org/10.1002/2017JE005352).
+- [Grava et al. (2015), *Lunar Exospheric Argon Modeling*](https://doi.org/10.1016/j.icarus.2014.09.029).
 
 ## API reference
 

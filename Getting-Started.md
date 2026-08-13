@@ -1,4 +1,6 @@
-This example installs ExESS, defines a particle state, and integrates one trajectory.
+ExESS can be used to follow individual particles through a surface-bounded exosphere. In a collisionless or weakly collisional exosphere, particle transport is often described as a sequence of ballistic hops between surface interactions. The trajectory therefore connects source processes at the surface to redistribution, escape, and the time particles spend in the exosphere.
+
+This guide follows one particle from its initial state to a sampled trajectory. More complete source, loss, and surface-interaction models can be built around the same API.
 
 ## 1. Install and load
 
@@ -27,7 +29,7 @@ v0 = LocalCartesianVelocity(
 )
 ```
 
-The meaning of the axes is determined by the reference frame you choose. See **[[Coordinates and Conventions]]**.
+The small radial offset places the numerical initial condition just above the default lower boundary. The physical meaning of the axes is determined by the reference frame you choose; see **[[Coordinates and Conventions]]**.
 
 ## 3. Integrate the trajectory
 
@@ -35,9 +37,11 @@ The meaning of the axes is determined by the reference frame you choose. See **[
 sol = trajectory(x0, v0)
 ```
 
-`trajectory` returns a SciML `ODESolution`. The default acceleration is central gravity.
+`trajectory` solves the particle motion and returns a SciML `ODESolution`. With the default acceleration, the motion is governed by central gravity.
 
-Extract the position and velocity at any solution time:
+The trajectory matters because it determines where a particle can travel, whether it remains gravitationally bound, and how long it occupies different regions of the exosphere.
+
+Extract the state at one time:
 
 ```julia
 t = sol.t[end]
@@ -46,29 +50,164 @@ x = GlobalSphericalPosition(sol, t)
 v = LocalCartesianVelocity(sol, t)
 ```
 
-Or extract them in global Cartesian coordinates:
+or in global Cartesian coordinates:
 
 ```julia
 x_cart = GlobalCartesianPosition(sol, t)
 v_cart = GlobalCartesianVelocity(sol, t)
 ```
 
-## 4. Analytic ballistic helpers
+## 4. Sample the trajectory
 
-If only the landing position or flight time is needed:
+The SciML solution is interpolatable, so the trajectory can be sampled at arbitrary times. A regularly sampled path is useful for inspection or plotting:
 
 ```julia
-x_surface = GlobalSphericalPosition(LUNAR_RADIUS, 0.0, 0.0)
+t = collect(range(sol.t[1], sol.t[end], length=200))
+X = GlobalSphericalPosition(sol, t)
+```
 
+For Monte Carlo accumulation, random sampling avoids always evaluating the same phase of similar trajectories. One simple choice is to prescribe a mean sampling interval:
+
+```julia
+dtsample = 5.0
+tf = sol.t[end]
+
+Nsamples = max(1, ceil(Int, tf / dtsample))
+t = sort(rand(Nsamples)) * tf
+dt = vcat(t[1], diff(t))
+
+X_cart = GlobalCartesianPosition(sol, t)
+X_sph  = GlobalSphericalPosition(sol, t)
+```
+
+`dt[i]` is then the time represented by sample `i`. Summing these residence times inside spatial grid cells provides a simple Monte Carlo estimate of particle occupancy; see **[[Grids]]**.
+
+## 5. A thermal ballistic hop
+
+A common exosphere workflow is to sample a source position, evaluate the local surface temperature, sample an outward thermal velocity, and propagate the particle.
+
+```julia
+m = amu2kg(AMU_He)
+
+x_surface = rand(
+    GlobalSphericalPosition,
+    SolarSurfaceDistribution(LUNAR_RADIUS),
+)
+
+T = lunar_surface_temperatures_HURLEY2015(x_surface)
+
+v0 = rand(
+    LocalCartesianVelocity,
+    MBFluxVelocityDistribution(T, m),
+)
+
+x_land = landing_position(x_surface, v0)
+tof = time_of_flight(x_surface, v0)
+
+# Start the numerical integration just above the lower boundary.
+x0 = GlobalSphericalPosition(
+    x_surface.r + 1.0,
+    x_surface.theta,
+    x_surface.phi,
+)
+sol = trajectory(x0, v0)
+```
+
+This is a **building block**, not a complete physical model. A full simulation must also specify the particle source rate, surface interaction model, loss processes, spatial/temporal boundary conditions, and normalization.
+
+The pattern is similar to the lunar-helium Monte Carlo example: particles are introduced at the surface, thermally launched, propagated through the exosphere, and sampled along their trajectories before the next surface interaction.
+
+## 6. Analytic ballistic helpers
+
+If only the next landing position or flight time is needed, the analytic helpers avoid integrating the complete path:
+
+```julia
 x_land = landing_position(x_surface, v0)
 tof = time_of_flight(x_surface, v0)
 ```
 
-For more options, continue with **[[Trajectories]]**.
+Use `trajectory` when the complete path, a custom acceleration, or spatial sampling is required.
+
+## Further reading
+
+- [Chamberlain (1963), *Planetary Coronae and Atmospheric Evaporation*](https://doi.org/10.1016/0032-0633(63)90122-3) — classical exosphere framework.
+- [Grava et al. (2015), *Lunar Exospheric Argon Modeling*](https://doi.org/10.1016/j.icarus.2014.09.029) — example of particle transport modeling in the lunar exosphere.
+- [Grava et al. (2020), *LRO/LAMP Observations of the Lunar Helium Exosphere*](https://doi.org/10.1093/mnras/staa3884) — helium exosphere constraints and thermal accommodation.
+- [Hurley et al. (2015), *An Analytic Function of Lunar Surface Temperature for Exospheric Modeling*](https://doi.org/10.1016/j.icarus.2014.08.043) — temperature model used in the thermal-hop example.
 
 ## API reference
 
 The entries below reproduce the source docstrings for the API used on this page.
+
+<details>
+<summary><code>amu2kg</code></summary>
+
+```text
+amu2kg(amu) -> Real
+
+Converts atomic mass unit `amu` into kilo gram.
+
+# Arguments
+- `amu::Real`: Atomic mass unit value.
+```
+
+</details>
+
+<details>
+<summary><code>AMU_He</code></summary>
+
+```text
+AMU_He::Float64 = 4.002602
+
+Average atomic mass of helium in (u).
+Value taken from [Prohaska et al.](https://doi.org/10.1515/pac-2019-0603).
+```
+
+</details>
+
+<details>
+<summary><code>GlobalCartesianPosition</code></summary>
+
+```text
+[1] GlobalCartesianPosition(x::Real, y::Real, z::Real)
+[2] GlobalCartesianPosition(X::Tuple)
+[3] GlobalCartesianPosition(X::AbstractVector)
+[4] GlobalCartesianPosition(x::AbstractGlobalPosition)
+
+Three dimensional, global, cartesian position vector [1].
+Converts tuples, vector or other position type into `GlobalCartesianPosition` [2,3,4].
+
+In a planetary context, global cartesian coordinates are defined as follows:
+- the x-axis points towards the Sun (from the central body's center to the subsolar point)
+- the y-axis points towards the positive longitude (east)
+- the z-axis points towards the positive latitude (north), completing the coordinate system
+```
+
+</details>
+
+<details>
+<summary><code>GlobalCartesianVelocity</code></summary>
+
+```text
+[1] GlobalCartesianVelocity(x::Real, y::Real, z::Real)
+[3] GlobalCartesianVelocity(V::Tuple)
+[4] GlobalCartesianVelocity(V::AbstractVector)
+[5] GlobalCartesianVelocity(v::GlobalCartesianVelocity)
+[6] GlobalCartesianVelocity(x::AbstractGlobalPosition, v::AbstractVelocity)
+
+Three dimensional velocity vector in a global cartesian coordinate system [1].
+Converts tuples, vector or other velocity type into `GlobalCartesianVelocity` [2,3,4,5].
+
+In a planetary context, global cartesian coordinates are defined as follows:
+- the x-axis points towards the Sun (from the central body's center to the subsolar point)
+- the y-axis points towards the positive longitude (east)
+- the z-axis points towards the positive latitude (north), completing the coordinate system
+
+**Notes**
+- type-stability cannot be guaranteed for integer subtypes of `AbstractGlobalPosition` in [5]
+```
+
+</details>
 
 <details>
 <summary><code>GlobalSphericalPosition</code></summary>
@@ -135,6 +274,64 @@ In planetary contexts, local cartesian coordinates are defined as follows:
 
 **Notes**
 - type-stability cannot be guaranteed for integer subtypes of `AbstractGlobalPosition` in [5]
+```
+
+</details>
+
+<details>
+<summary><code>lunar_surface_temperatures_HURLEY2015</code></summary>
+
+```text
+lunar_surface_temperatures_HURLEY2015([S], x)
+lunar_surface_temperatures_HURLEY2015([S], lon, lat)
+lunar_surface_temperatures_HURLEY2015([S], grid)
+
+Calculates the lunar surface temperatures based on the analytic formula given in Hurley et
+al. 2015. The input parameters are in spherical, sub-solar coordinates, with the longitude
+`lon` in the range (-π, π) and the latitude `lat` in the range (-π/2, π/2).
+
+# References
+- Hurley et al. (2015), An analytic function of lunar surface temperature for exospheric modeling, DOI: 10.1016/j.icarus.2014.08.043
+```
+
+</details>
+
+<details>
+<summary><code>MBFluxVelocityDistribution</code></summary>
+
+```text
+MBFluxVelocityDistribution(T, m)
+
+Custom struct defining a (3D) Maxwell-Boltzmann flux velocity distribution, based on the temperature `T` in (K) and the mass `m` in (kg).
+
+# Arguments
+- `T::Real`: Temperature (K)
+- `m::Real`: Mass (kg)
+
+# Notes
+- The lower and upper bounds of the distribution are `(-Inf, -Inf, 0)` and `(Inf, Inf, Inf)`, respectively.
+- Defined Methods: `rand`, `cdf`, `pdf`
+```
+
+</details>
+
+<details>
+<summary><code>SolarSurfaceDistribution</code></summary>
+
+```text
+SolarSurfaceDistribution{S<:AbstractFloat}
+SolarSurfaceDistribution(r)
+
+Custom struct defining a surface distribution based on the influence of the solar wind.
+If sampled, returns a solar-wind distributed random point on the Sun-facing surface
+(i.e. subsolar longitude in `-pi/2 <= lon <= pi/2`) of a sphere in spherical coordinates
+(radius, longitude, latitude).
+
+# Arguments
+- `r::Real`: Radius of the central planetary body (m)
+
+# Usage
+The distribution is to be used with the statistic functions `cdf`, `pdf`, and `rand`.
 ```
 
 </details>

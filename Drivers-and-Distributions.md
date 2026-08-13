@@ -1,4 +1,4 @@
-ExESS provides distributions for particle speeds, velocities, and source positions, plus a few physical-chemistry helpers.
+ExESS provides distributions for particle speeds, velocities, and source positions, plus a few physical-chemistry helpers. These objects are useful when Monte Carlo particles must be initialized from a physical source model.
 
 ## Distribution interface
 
@@ -35,20 +35,20 @@ Available types:
 | `MBFluxSpeedDistribution` | Flux-weighted speed |
 | `MBFluxVelocityDistribution` | Flux-weighted 3-D velocity |
 
-Example:
+The non-flux Maxwell-Boltzmann forms weight samples according to the thermal distribution itself. A **flux** distribution additionally weights particles by the rate at which they cross a surface, so faster outward-moving particles contribute more strongly. For particles emitted thermally through a surface into an exosphere, the flux form is usually the relevant launch distribution.
 
 ```julia
-m = amu2kg(4.0)
-d = MBFluxVelocityDistribution(250.0, m)
+m = amu2kg(AMU_He)
+T = 250.0
 
+d = MBFluxVelocityDistribution(T, m)
 v = rand(LocalCartesianVelocity, d)
-V = rand(LocalCartesianVelocity, d, 1000)
 ```
 
 Scalar distributions can be evaluated directly:
 
 ```julia
-d = MBSpeedDistribution(250.0, m)
+d = MBSpeedDistribution(T, m)
 
 pdf(d, 500.0)
 cdf(d, 500.0)
@@ -57,13 +57,14 @@ mode(d)
 rms(d)
 ```
 
-## Surface distributions
+See **[[FAQ]]** for a concise comparison of the velocity and flux-velocity distributions.
+
+## Surface source distributions
 
 ### Uniform surface sampling
 
 ```julia
 d = EqualSurfaceDistribution(LUNAR_RADIUS)
-
 x = rand(GlobalSphericalPosition, d)
 ```
 
@@ -73,13 +74,54 @@ Samples uniformly over a spherical surface.
 
 ```julia
 d = SolarSurfaceDistribution(LUNAR_RADIUS)
-
 x = rand(GlobalSphericalPosition, d)
 ```
 
 Samples the solar-weighted surface distribution implemented by ExESS.
 
 Both distributions support direct sampling into global spherical or Cartesian position types.
+
+A simulation can combine different source populations by first choosing the source and then sampling the appropriate spatial distribution:
+
+```julia
+solar_fraction = 0.7
+
+if rand() < solar_fraction
+    x0 = rand(
+        GlobalSphericalPosition,
+        SolarSurfaceDistribution(LUNAR_RADIUS),
+    )
+else
+    x0 = rand(
+        GlobalSphericalPosition,
+        EqualSurfaceDistribution(LUNAR_RADIUS),
+    )
+end
+```
+
+`solar_fraction` should represent the **total source contribution**, not necessarily the ratio of local flux densities. If source rates are defined per unit area, account for the relevant source area when converting them to total particle rates.
+
+## Temperature-dependent thermal launch
+
+The local surface temperature can be coupled directly to a launch distribution:
+
+```julia
+m = amu2kg(AMU_He)
+
+x0 = rand(
+    GlobalSphericalPosition,
+    SolarSurfaceDistribution(LUNAR_RADIUS),
+)
+
+T = lunar_surface_temperatures_HURLEY2015(x0)
+v0 = rand(LocalCartesianVelocity, MBFluxVelocityDistribution(T, m))
+```
+
+This is the basic thermal-launch step used in many particle-based surface-bounded exosphere models: the source determines **where** the particle enters the simulation, while the local temperature and mass determine the thermal velocity scale.
+
+- [Hurley et al. (2015)](https://doi.org/10.1016/j.icarus.2014.08.043) gives the analytic lunar temperature function used above.
+- [Grava et al. (2020)](https://doi.org/10.1093/mnras/staa3884) discusses the lunar helium exosphere, thermal accommodation, and source constraints.
+- [Armand (1977)](https://doi.org/10.1016/0039-6028(77)90414-9) discusses velocity distributions of thermally desorbed atoms.
 
 ## Photon Stimulated Desorption
 
@@ -101,7 +143,7 @@ rand(d)
 
 Reference:
 
-- Gamborino, D. & Wurz, P. (2018), *Velocity distribution function of Na released by photons from planetary surfaces*, Planetary and Space Science 159, 97–104. DOI: `10.1016/j.pss.2018.04.021`.
+- [Gamborino & Wurz (2018), *Velocity Distribution Function of Na Released by Photons from Planetary Surfaces*](https://doi.org/10.1016/j.pss.2018.04.021).
 
 ## Arrhenius rates
 
@@ -122,7 +164,7 @@ k = arrhenius(300.0, eV2J(0.5))
 diffusion_time(h, D0, T, E)
 ```
 
-Diffusion timescale [s].
+Diffusion timescale [s]:
 
 ```julia
 tau = diffusion_time(
@@ -133,10 +175,10 @@ tau = diffusion_time(
 )
 ```
 
-References include:
+References:
 
-- Grumpe et al. (2019), Icarus 321, 486–507. DOI: `10.1016/j.icarus.2018.11.025`.
-- Morrissey et al. (2022), Icarus 379, 114979. DOI: `10.1016/j.icarus.2022.114979`.
+- [Grumpe et al. (2019)](https://doi.org/10.1016/j.icarus.2018.11.025), *Time-Of-Day-Dependent Behavior of Surficial Lunar Hydroxyl/Water*.
+- [Morrissey et al. (2022)](https://doi.org/10.1016/j.icarus.2022.114979), *Simulating the Diffusion of Hydrogen in Amorphous Silicates*.
 
 ## API reference
 

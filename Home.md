@@ -2,6 +2,8 @@
 
 ExESS.jl is a Julia library for numerical models of surface-bounded exospheres. It provides coordinate types, particle trajectories, velocity and surface distributions, spherical grids, planetary constants, and selected literature-based models.
 
+A typical particle-based calculation samples a source at the surface, assigns a launch velocity, follows the particle through the exosphere, and accumulates its residence time or next surface interaction. The package provides the numerical building blocks for these steps; the physical source, loss, and surface-interaction model remains explicit in the user's simulation.
+
 ## Installation
 
 ```julia
@@ -25,6 +27,7 @@ New users should start with **[[Getting Started]]**.
 | **[[Grids]]** | Spherical surface and volume grids |
 | **[[Planetary Models and Constants]]** | Moon, Mercury, and Ceres |
 | **[[Utilities and Reference]]** | Constants, conversions, geometry, and miscellaneous functions |
+| **[[FAQ]]** | Short answers to recurring modeling and API questions |
 
 ## Units
 
