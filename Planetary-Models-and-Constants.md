@@ -1,5 +1,3 @@
-# Planetary Models and Constants
-
 ExESS provides convenience constants for the Moon, Mercury, and Ceres, plus several surface-temperature functions.
 
 ## Moon
@@ -19,7 +17,7 @@ ExESS provides convenience constants for the Moon, Mercury, and Ceres, plus seve
 v_esc = escape_velocity(LUNAR_RADIUS, LUNAR_MASS)
 ```
 
-### `lunar_surface_temperatures_DIVINER`
+### Diviner surface temperatures
 
 ```julia
 lunar_surface_temperatures_DIVINER(lon0)
@@ -38,7 +36,7 @@ Reference:
 
 - Williams et al. (2017), Icarus 283, 300–325. DOI: `10.1016/j.icarus.2016.08.012`.
 
-### `lunar_surface_temperatures_DIVINER_avg`
+### Average Diviner surface temperatures
 
 ```julia
 lunar_surface_temperatures_DIVINER_avg()
@@ -49,7 +47,7 @@ lunar_surface_temperatures_DIVINER_avg(grid)
 
 Uses the bundled average Diviner temperature data.
 
-### `lunar_surface_temperatures_CRIDER2002`
+### Crider 2002 temperature model
 
 ```julia
 lunar_surface_temperatures_CRIDER2002(x; T0=100, T1=280)
@@ -63,7 +61,7 @@ T = lunar_surface_temperatures_CRIDER2002(0.5)
 
 References include Crider & Vondrak (2002), Butler (1997), and Killen et al. (2019).
 
-### `lunar_surface_temperatures_HURLEY2015`
+### Hurley 2015 temperature model
 
 ```julia
 lunar_surface_temperatures_HURLEY2015(lon, lat)
@@ -91,7 +89,7 @@ Reference:
 | `MERCURY_SEMI_MAJOR_AXIS` | Semi-major axis [m] |
 | `MERCURY_PERIHELION` | Perihelion distance [m] |
 
-### `mercury_surface_temperatures`
+### Mercury surface temperatures
 
 ```julia
 mercury_surface_temperatures(lon, lat, TAA; kwargs...)
@@ -127,3 +125,309 @@ References include Butler (1997) and Leblanc et al. (2003).
 ```julia
 v_esc = escape_velocity(CERES_RADIUS, CERES_MASS)
 ```
+
+## API reference
+
+The entries below reproduce the source docstrings for the API used on this page.
+
+<details>
+<summary><code>CERES_DAY</code></summary>
+
+```text
+CERES_DAY::Float64 = 32666.40
+
+Length of a (synodic) day on Ceres in (s).
+```
+
+</details>
+
+<details>
+<summary><code>CERES_MASS</code></summary>
+
+```text
+CERES_MASS::Float64 = 9.393e20
+
+Mass of Ceres in (kg).
+```
+
+</details>
+
+<details>
+<summary><code>CERES_RADIUS</code></summary>
+
+```text
+CERES_RADIUS::Float64 = 476e3
+
+Mean radius of Ceres in (m).
+```
+
+</details>
+
+<details>
+<summary><code>LUNAR_DAY</code></summary>
+
+```text
+LUNAR_DAY::Float64 = 2.55144300192e6
+
+Length of a day on the Moon, with respect to the Sun (also: synodic period), in (s).
+```
+
+</details>
+
+<details>
+<summary><code>LUNAR_g0</code></summary>
+
+```text
+LUNAR_g0::Float64 = 1.6242654756205575
+
+Gravitational surface acceleration on the Moon in (m s-2).
+
+This constant is a precalculated value based on: `G * m_M / r_M^2`, with the gravitational constant `G`, the lunar mass `m_M`, and the meand lunar radius `r_M`.
+```
+
+</details>
+
+<details>
+<summary><code>LUNAR_MASS</code></summary>
+
+```text
+LUNAR_MASS::Float64 = 7.346e22
+
+Mass of the Moon in (kg).
+```
+
+</details>
+
+<details>
+<summary><code>LUNAR_ORBITAL_PERIOD</code></summary>
+
+```text
+LUNAR_ORBITAL_PERIOD::Float64 = 2.36059488e6
+
+Length of the orbital period of the Moon around Earth in (s).
+```
+
+</details>
+
+<details>
+<summary><code>LUNAR_RADIUS</code></summary>
+
+```text
+LUNAR_RADIUS::Float64 = 1737400e0
+
+Radius of the Moon in (m) (volumetric mean).
+```
+
+</details>
+
+<details>
+<summary><code>LUNAR_ROTATION_PERIOD</code></summary>
+
+```text
+LUNAR_ROTATION_PERIOD::Float64 = 2.36059488e6
+
+Length of the revolution period of the Moon in (s).
+```
+
+</details>
+
+<details>
+<summary><code>lunar_surface_temperatures_CRIDER2002</code></summary>
+
+```text
+lunar_surface_temperatures_CRIDER2002([S], x; kwargs...)
+lunar_surface_temperatures_CRIDER2002([S], lon, lat; kwargs...)
+lunar_surface_temperatures_CRIDER2002([S], grid; kwargs...)
+
+Calculates the lunar surface temperatures based on the analytic formula given in Crider et
+al. 2002. The input is given either as the solar zenith angle `x` in radians, or a sub-solar
+position `lon` and `lat` in radians. Both approaches can be used with vectorized inputs as
+well as a grid of points defined in `grid`.
+
+# Key-Word Arguments
+- `T0::Real=100`: Minimum (night time) temperature in Kelvin.
+- `T1::Real=280`: Amplitude of cosine temperature variation in Kelvin.
+```
+
+</details>
+
+<details>
+<summary><code>lunar_surface_temperatures_DIVINER</code></summary>
+
+```text
+lunar_surface_temperatures_DIVINER([S], lon0)
+lunar_surface_temperatures_DIVINER([S], lon0, lon, lat)
+lunar_surface_temperatures_DIVINER([S], lon0, x)
+lunar_surface_temperatures_DIVINER([S], lon0, grid)
+
+Returns the Diviner measurements based lunar surface temperatures, with the subsolar point
+shifted by `lon0` (in radians) in the range of (0, 2π) from the center. The input parameters
+are in spherical, sub-solar coordinates.
+
+# References
+- Williams, J.-P., Paige, D. A., Greenhagen, B. T., & Sefton-Nash, E. (2017). The global surface temperatures of the Moon as measured by the Diviner Lunar Radiometer Experiment. Icarus, 283, 300--325. DOI: 10.1016/j.icarus.2016.08.012
+```
+
+</details>
+
+<details>
+<summary><code>lunar_surface_temperatures_DIVINER_avg</code></summary>
+
+```text
+lunar_surface_temperatures_DIVINER_avg([S])
+lunar_surface_temperatures_DIVINER_avg([S], lon, lat)
+lunar_surface_temperatures_DIVINER_avg([S], x)
+lunar_surface_temperatures_DIVINER_avg([S], grid)
+
+Returns the Diviner measurements based averaged lunar surface temperatures. The input
+parameters are in spherical, sub-solar coordinates, with the longitude `lon` in the range
+(-π, π) and the latitude `lat` in the range (-π/2, π/2).
+
+# References
+- Williams, J.-P., Paige, D. A., Greenhagen, B. T., & Sefton-Nash, E. (2017). The global surface temperatures of the Moon as measured by the Diviner Lunar Radiometer Experiment. Icarus, 283, 300--325. DOI: 10.1016/j.icarus.2016.08.012
+```
+
+</details>
+
+<details>
+<summary><code>lunar_surface_temperatures_HURLEY2015</code></summary>
+
+```text
+lunar_surface_temperatures_HURLEY2015([S], x)
+lunar_surface_temperatures_HURLEY2015([S], lon, lat)
+lunar_surface_temperatures_HURLEY2015([S], grid)
+
+Calculates the lunar surface temperatures based on the analytic formula given in Hurley et
+al. 2015. The input parameters are in spherical, sub-solar coordinates, with the longitude
+`lon` in the range (-π, π) and the latitude `lat` in the range (-π/2, π/2).
+
+# References
+- Hurley et al. (2015), An analytic function of lunar surface temperature for exospheric modeling, DOI: 10.1016/j.icarus.2014.08.043
+```
+
+</details>
+
+<details>
+<summary><code>MERCURY_DAY</code></summary>
+
+```text
+MERCURY_DAY::Float64 = 1.520136e7
+
+Length of a day on Mercury in (s). Equivalent to approx. 175.9417 Earth days.
+```
+
+</details>
+
+<details>
+<summary><code>MERCURY_MASS</code></summary>
+
+```text
+MERCURY_MASS::Float64 = 3.3010e23
+
+Mass of Mercury in (kg).
+```
+
+</details>
+
+<details>
+<summary><code>MERCURY_ORBITAL_ECCENTRICITY</code></summary>
+
+```text
+MERCURY_ORBITAL_ECCENTRICITY::Float64 = 0.2056
+
+Orbital eccentricity of Mercury.
+```
+
+</details>
+
+<details>
+<summary><code>MERCURY_ORBITAL_PERIOD</code></summary>
+
+```text
+MERCURY_ORBITAL_PERIOD::Float64 = 7.77333024e6
+
+Orbital period of Mercury in (s). Equivalent to 87.9691 Earth days.
+```
+
+</details>
+
+<details>
+<summary><code>MERCURY_PERIHELION</code></summary>
+
+```text
+MERCURY_PERIHELION::Float64 = 46e9
+
+Perihelion distance of Mercury in (m).
+```
+
+</details>
+
+<details>
+<summary><code>MERCURY_RADIUS</code></summary>
+
+```text
+MERCURY_RADIUS::Float64 = 2439.7e3
+
+Radius of Mercury in (m) (volumetric mean).
+```
+
+</details>
+
+<details>
+<summary><code>MERCURY_ROTATION_PERIOD</code></summary>
+
+```text
+MERCURY_ROTATION_PERIOD::Float64 = 5.0670144e6
+
+Length of a rotation period of Mercury in (s). Equivalent to 58.646 Earth days.
+```
+
+</details>
+
+<details>
+<summary><code>MERCURY_SEMI_MAJOR_AXIS</code></summary>
+
+```text
+MERCURY_SEMI_MAJOR_AXIS::Float64 = 57.909e9
+
+Semi-major axis of Mercury's orbit in (m).
+```
+
+</details>
+
+<details>
+<summary><code>mercury_surface_temperatures</code></summary>
+
+```text
+mercury_surface_temperatures([S], lon, lat, TAA; kwargs...)
+
+# Arguments
+- (optional) `S::Type{<:AbstractFloat}`: Output type.
+- `lon::Real` or `lon::AbstractVector`: Longitude(s) in the range (-π, π).
+- `lat::Real` or `lat::AbstractVector`: Latitude(s) in the range (-π/2, π/2).
+- `TAA::Real` or `TAA::AbstractVector`: True anomaly angle(s) in the range (-π, π).
+
+# Key-Word Arguments
+- `T_day_max::Real=700.0`: Maximum dayside temperature at perihelion (K).
+- `T_night_max::Real=140.0`: Maximum nightside temperature (K).
+- `T_night_min::Real=90.0`: Minimum nightside temperature (K).
+- `Power_Temp::Real=0.2`: Power for the cosine dependence of the temperature on the solar zenith angle.
+
+# References (TODO)
+- Butler 1997
+- Leblanc 2003
+- Verkercke?
+```
+
+</details>
+
+<details>
+<summary><code>MERCURY_SYNODIC_ROTATION_PERIOD</code></summary>
+
+```text
+MERCURY_SYNODIC_ROTATION_PERIOD::Float64 = 1.520136e7
+
+Length of a synodic period (one day) of Mercury in (s). Equivalent to approx. 175.9417 Earth days.
+```
+
+</details>

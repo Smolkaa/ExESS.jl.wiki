@@ -1,5 +1,3 @@
-# Grids
-
 ExESS provides spherical surface grids and spherical volume grids. Grid coordinates are stored as `GlobalSphericalPosition`.
 
 ## Common functions
@@ -21,7 +19,7 @@ grid(i)
 
 ## 2-D spherical grids
 
-### `Spherical2DGrid`
+### Regular longitude-latitude grid
 
 Regular longitude-latitude grid:
 
@@ -70,7 +68,7 @@ For `Spherical2DGrid_HEALPix`, the number of cells is `12k^2`.
 
 ## 3-D spherical grids
 
-### `Spherical3DGrid`
+### Structured volume grid
 
 ```julia
 grid = Spherical3DGrid(
@@ -116,3 +114,330 @@ grid = Spherical2DGrid(LUNAR_RADIUS, 72, 36)
 T = lunar_surface_temperatures_HURLEY2015(grid)
 alpha = solar_incidence_angle(grid)
 ```
+
+## API reference
+
+The entries below reproduce the source docstrings for the API used on this page.
+
+<details>
+<summary><code>areas</code></summary>
+
+```text
+areas([T], grid)
+
+Returns the surface area of each grid element in `grid`. If `grid` is three-dimensional,
+the function returns the base area of each grid element. The optional type `T` can be used
+to control the output type of the areas.
+```
+
+</details>
+
+<details>
+<summary><code>coord2idx</code></summary>
+
+```text
+coord2idx(grid, coord)
+coord2idx(grid, [r], lon, lat)
+
+Calculates the index of the grid element in `grid` containing the given coordinates defined
+in `coord` or `r`, `lon`, and `lat`.
+
+# Arguments
+- `grid::AbstractGrid`: Grid to calculate the index.
+- `coord::AbstractPosition` or `coord::Tuple`: Coordinates to calculate the index.
+- `r::Real`: Radial coordinate. Can be omitted for 2D grids.
+- `lon::Real`: Longitude coordinate.
+- `lat::Real`: Latitude coordinate.
+
+The coordinate `coord` or the individual coordinates `r`, `lon`, and `lat` can also be
+vectors of the same length.
+```
+
+</details>
+
+<details>
+<summary><code>coords</code></summary>
+
+```text
+coords([T], grid)
+
+Returns the coordinates of each grid element in `grid`. The optional type `T` can be used to
+control the output type of the coordinates.
+```
+
+</details>
+
+<details>
+<summary><code>mapgrid</code></summary>
+
+```text
+mapgrid(x, grid_from, grid_to)
+
+Maps the values of `x` at the coordinates defined on `grid_from` to the coordinates defined
+on `grid_to`. The output is a vector of the same length as `grid_to` with the values of `x`.
+The function **does not** interpolate the values of `x` between the grid elements.
+
+# Arguments
+- `x::AbstractVector`: Values to map.
+- `grid_from::AbstractGrid`: Grid of the input values.
+- `grid_to::AbstractGrid`: Grid of the output values.
+```
+
+</details>
+
+<details>
+<summary><code>Spherical2DGrid</code></summary>
+
+```text
+struct Spherical2DGrid{T<:AbstractFloat} <: AbstractSpherical2DGrid end
+Spherical2DGrid([T,] r, N_lon, N_lat; kwargs...)
+
+Global structured grid of surface coordinates (2D) of type `GlobalSphericalPosition{T}` over
+a sphere of radius `r`.
+
+# Arguments
+- `T::Type{<:AbstractFloat}`: (optional) Floating point type for the grid.
+- `r::Real`: Radius of the sphere in (m).
+- `N_lon::Integer`: Number of grid elements in the longitude direction.
+- `N_lat::Integer`: Number of grid elements in the latitude direction.
+
+# Keyword Arguments
+- `lonrange::Tuple{Real, Real}`: (optional) Longitude range of the grid (default: `(-pi, pi)`).
+- `latrange::Tuple{Real, Real}`: (optional) Latitude range of the grid (default: `(-pi/2, pi/2)`).
+```
+
+</details>
+
+<details>
+<summary><code>Spherical2DGrid_EqSim</code></summary>
+
+```text
+struct Spherical2DGrid_EqSim{T<:AbstractFloat} <: AbstractSpherical2DGrid end
+Spherical2DGrid_EqSim([T,] r, N_lon, N_lat; kwargs...)
+
+Global structured grid of surface coordinates (2D) of type `GlobalSphericalPosition{T}` over
+the upper hemisphere with radius `r`, assuming equatorial symmetry.
+
+# Arguments
+- `T::Type{<:AbstractFloat}`: (optional) Floating point type for the grid coordinates.
+- `r::Real`: Radius of the sphere in (m).
+- `N_lon::Integer`: Number of grid elements in the longitude direction.
+- `N_lat::Integer`: Number of grid elements in the latitude direction.
+
+# Keyword Arguments
+- `lonrange::Tuple{Real, Real}`: (optional) Longitude range of the grid (default: `(-pi, pi)`).
+- `latmax::Real`: (optional) Maximum latitude of the grid (default: `pi/2`).
+```
+
+</details>
+
+<details>
+<summary><code>Spherical2DGrid_HEALPix</code></summary>
+
+```text
+[1] struct Spherical2DGrid_HEALPix{T<:AbstractFloat} <: AbstractSpherical2DGrid_HEALPix
+[2] Spherical2DGrid_HEALPix([T::Type,] r::Real, k::Int64)
+
+Global grid of surface coordinates (2D) of type `Spherical2DGrid_HEALPix{T}` over
+a sphere of radius `r`. The spiral is created based on the HEALPix (Hierarchical Equal Area
+isoLatitude Pixelisation) sequence and the Lambert cylindrical equal area projection. The
+surface area `area` is a scalar value and assumes a prefectly equal distribution of points.
+
+## Number of Grid_HEALPix Elements
+
+The number of elements in the `Spherical2DGrid_HEALPix` is not explicitly specified, but is
+instead determined by the number of rings `k`: `N = 12*k^2`.
+```
+
+</details>
+
+<details>
+<summary><code>Spherical2DGrid_Reduced</code></summary>
+
+```text
+struct Spherical2DGrid_Reduced{T<:AbstractFloat} <: AbstractSpherical2DGrid end
+Spherical2DGrid_Reduced([T,] r, N_lat; kwargs...)
+
+Global structured grid of surface coordinates (2D) of type `GlobalSphericalPosition{T}` over
+the sphere radius `r`. The grid is reduced in the longitude direction to have approximately
+equal `(lonrange[2]-lonrange[1])*r*cos(lat)/N_lon` grid element lengths.
+
+# Arguments
+- `T::Type{<:AbstractFloat}`: (optional) Floating point type for the grid coordinates.
+- `r::Real`: Radius of the sphere in (m).
+- `N_lat::Integer`: Number of grid elements in the latitude direction.
+
+# Keyword Arguments
+- `lonrange::Tuple{Real, Real}`: (optional) Longitude range of the grid (default: `(-pi, pi)`).
+- `latrange::Tuple{Real, Real}`: (optional) Latitude range of the grid (default: `(-pi/2, pi/2)`).
+```
+
+</details>
+
+<details>
+<summary><code>Spherical2DGrid_Reduced_EqSim</code></summary>
+
+```text
+struct Spherical2DGrid_Reduced_EqSim{T<:AbstractFloat} <: AbstractSpherical2DGrid end
+Spherical2DGrid_Reduced_EqSim([T,] r, N_lat; kwargs...)
+
+Global structured grid of surface coordinates (2D) of type `GlobalSphericalPosition{T}` over
+the upper hemisphere with radius `r`, assuming equatorial symmetry. The grid is reduced in
+the longitude direction to have approximately equal
+`(lonrange[2]-lonrange[1])*r*cos(lat)/N_lon` grid element lengths.
+
+# Arguments
+- `T::Type{<:AbstractFloat}`: (optional) Floating point type for the grid coordinates.
+- `r::Real`: Radius of the sphere in (m).
+- `N_lat::Integer`: Number of grid elements in the latitude direction.
+
+# Keyword Arguments
+- `lonrange::Tuple{Real, Real}`: (optional) Longitude range of the grid (default: `(-pi, pi)`).
+- `latmax::Real`: (optional) Maximum latitude of the grid (default: `pi/2`).
+```
+
+</details>
+
+<details>
+<summary><code>Spherical2DGrid_Spiral</code></summary>
+
+```text
+[1] struct Spherical2DGrid_Spiral{T<:AbstractFloat} <: AbstractSpherical2DGrid_Spiral end
+[2] Spherical2DGrid_Spiral([T::Type,] r::Real, N::Integer)
+
+Global spiral grid of surface coordinates (2D) of type `GlobalSphericalPosition{T}` over
+a sphere of radius `r`. The spiral is created based on the Fibonnaci sequence and the
+Lambert cylindrical equal area projection. The surface area `area` is a scalar value and
+assumes a prefectly equal distribution of points.
+```
+
+</details>
+
+<details>
+<summary><code>Spherical3DGrid</code></summary>
+
+```text
+Spherical3DGrid([T], r, [h,] N_lon, N_lat; kwargs...)
+
+Global structured volume grid (3D) of type `GlobalSphericalPosition` over a sphere/hemisphere with radial layers. Radial distances can also be specified directly by a vector of radial coordinates `r`.
+
+# Arguments
+- `T::Type{<:AbstractFloat}`: (optional) Floating point type for the grid.
+- `r::Real` or `r::AbstractVector{<:Real}`: Base radius or radial coordinates (m).
+- `h::AbstractVector{<:Real}`: (optional) Heights of radial layers (m); must be positive.
+- `N_lon::Integer`: Number of grid elements in the longitude direction.
+- `N_lat::Integer`: Number of grid elements in the latitude direction.
+
+# Keyword Arguments
+- `lonrange::Tuple{Real, Real}`: (optional) Longitude range of the grid (default: `(-pi, pi)`).
+- `latrange::Tuple{Real, Real}`: (optional) Latitude range of the grid (default: `(-pi/2, pi/2)`).
+
+# Notes
+- The radial coordinate of each grid element is located at the bottom/base of each cell.
+- To ensure expected behavior, use the outer constructors.
+```
+
+</details>
+
+<details>
+<summary><code>Spherical3DGrid_EqSim</code></summary>
+
+```text
+Spherical3DGrid_EqSim([T], r, [h,] N_lon, N_lat; kwargs...)
+
+Global, structured, equatorially symmetric volume grid (3D) of type `GlobalSphericalPosition` over a sphere/hemisphere with radial layers. Radial distances can also be specified directly by a vector of radial coordinates `r`.
+
+# Arguments
+- `T::Type{<:AbstractFloat}`: (optional) Floating point type for the grid.
+- `r::Real` or `r::AbstractVector{<:Real}`: Base radius or radial coordinates (m).
+- `h::AbstractVector{<:Real}`: (optional) Heights of radial layers (m); must be positive.
+- `N_lon::Integer`: Number of grid elements in the longitude direction.
+- `N_lat::Integer`: Number of grid elements in the latitude direction.
+
+# Keyword Arguments
+- `lonrange::Tuple{Real, Real}`: (optional) Longitude range of the grid (default: `(-pi, pi)`).
+- `latmax::Real`: (optional) Maximum latitude of the grid (default: `pi/2`).
+
+# Notes
+- The radial coordinate of each grid element is located at the bottom/base of each cell.
+- To ensure expected behavior, use the outer constructors.
+```
+
+</details>
+
+<details>
+<summary><code>Spherical3DGrid_Reduced</code></summary>
+
+```text
+Spherical3DGrid_Reduced([T], r, [h,] N_lat; kwargs...)
+
+Global, structured, reduced volume grid (3D) of type `GlobalSphericalPosition` over a sphere/hemisphere with radial layers. Radial distances can also be specified directly by a vector of radial coordinates `r`.
+
+# Arguments
+- `T::Type{<:AbstractFloat}`: (optional) Floating point type for the grid.
+- `r::Real` or `r::AbstractVector{<:Real}`: Base radius or radial coordinates (m).
+- `h::AbstractVector{<:Real}`: (optional) Heights of radial layers (m); must be positive.
+- `N_lat::Integer`: Number of grid elements in the latitude direction.
+
+# Keyword Arguments
+- `lonrange::Tuple{Real, Real}`: (optional) Longitude range of the grid (default: `(-pi, pi)`).
+- `latrange::Tuple{Real, Real}`: (optional) Latitude range of the grid (default: `(-pi/2, pi/2)`).
+
+# Notes
+- The radial coordinate of each grid element is located at the bottom/base of each cell.
+- To ensure expected behavior, use the outer constructors.
+```
+
+</details>
+
+<details>
+<summary><code>Spherical3DGrid_Reduced_EqSim</code></summary>
+
+```text
+Spherical3DGrid_Reduced_EqSim([T], r, [h,] N_lat; kwargs...)
+
+Global, structured, reduced, equatorially symmetric volume grid (3D) of type `GlobalSphericalPosition` over a sphere/hemisphere with radial layers. Radial distances can also be specified directly by a vector of radial coordinates `r`.
+
+# Arguments
+- `T::Type{<:AbstractFloat}`: (optional) Floating point type for the grid.
+- `r::Real` or `r::AbstractVector{<:Real}`: Base radius or radial coordinates (m).
+- `h::AbstractVector{<:Real}`: (optional) Heights of radial layers (m); must be positive.
+- `N_lat::Integer`: Number of grid elements in the latitude direction.
+
+# Keyword Arguments
+- `lonrange::Tuple{Real, Real}`: (optional) Longitude range of the grid (default: `(-pi, pi)`).
+- `latmax::Real`: (optional) Maximum latitude of the grid (default: `pi/2`).
+
+# Notes
+- The radial coordinate of each grid element is located at the bottom/base of each cell.
+- To ensure expected behavior, use the outer constructors.
+```
+
+</details>
+
+<details>
+<summary><code>surfacecoords</code></summary>
+
+```text
+surfacecoords([T], grid)
+
+Returns the surface coordinates of each grid element in `grid`. The optional type `T` can be
+used to control the output type of the coordinates.
+```
+
+</details>
+
+<details>
+<summary><code>volumes</code></summary>
+
+```text
+volumes([T], grid)
+
+Returns the volume of each grid element in `grid`. The optional type `T` can be used to
+control the output type of the volumes.
+
+# Notes
+- returns `zeros(T)` for 2D grids.
+```
+
+</details>

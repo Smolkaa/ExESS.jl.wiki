@@ -2,6 +2,7 @@
 
 - [[Home]]
 - [[Getting Started]]
+- [[API Overview]]
 
 **API**
 - [[Coordinates and Conventions]]

@@ -1,8 +1,6 @@
-# Trajectories
-
 ExESS provides numerical trajectory integration and several analytic ballistic helpers.
 
-## `trajectory`
+## Numerical trajectory integration
 
 ```julia
 trajectory(x0, v0; kwargs...)
@@ -46,7 +44,7 @@ LocalCartesianVelocity(sol, t)
 
 A vector of times is also accepted.
 
-## `ddx_gravity`
+## Central gravity
 
 ```julia
 ddx_gravity(x; m=LUNAR_MASS)
@@ -82,7 +80,7 @@ sol = trajectory(
 )
 ```
 
-## `landing_position`
+## Ballistic landing position
 
 ```julia
 landing_position(x0, v0; m=LUNAR_MASS)
@@ -94,7 +92,7 @@ Calculates the landing position for a gravity-only ballistic trajectory.
 x1 = landing_position(x0, v0)
 ```
 
-## `time_of_flight`
+## Ballistic time of flight
 
 ```julia
 time_of_flight(x0, v0; m=LUNAR_MASS)
@@ -106,7 +104,7 @@ Returns the ballistic flight time [s].
 tof = time_of_flight(x0, v0)
 ```
 
-## `escape_velocity`
+## Escape velocity
 
 ```julia
 escape_velocity(r, m)
@@ -122,7 +120,7 @@ $$
 v_esc = escape_velocity(LUNAR_RADIUS, LUNAR_MASS)
 ```
 
-## `scale_height`
+## Scale height
 
 ```julia
 scale_height(T, m; R=LUNAR_RADIUS, M=LUNAR_MASS)
@@ -140,3 +138,136 @@ The analytic ballistic functions follow formulations used in planetary-exosphere
 
 - Butler, B. J. (1997), *The migration of volatiles on the surfaces of Mercury and the Moon*. DOI: `10.1029/97JE01347`.
 - Kegerreis et al. (2017), *Evidence for a localized source of the argon in the lunar exosphere*.
+
+## API reference
+
+The entries below reproduce the source docstrings for the API used on this page.
+
+<details>
+<summary><code>ddx_gravity</code></summary>
+
+```text
+ddx_gravity(x; kwargs...)
+
+Acceleration function for gravity. Assumes a global cartesian coordinate system, which is
+centered at the center of the central object.
+
+# Arguments
+- `x::Tuple` or `x::AbstractVector` or `x::AbstractPosition`: Position of the particle in global cartesian coordinates (also accepts `GlobalSphericalPosition` type).
+
+# Key-Word Arguments
+- `m::Real=LUNAR_MASS`: mass of central object (kg).
+```
+
+</details>
+
+<details>
+<summary><code>escape_velocity</code></summary>
+
+```text
+escape_velocity(r, m)
+
+Calculates the magnitude of the escape velocity for an orbital radius `r` and body mass `m`.
+
+# Arguments
+- `r::Real`: Orbital radius in meters.
+- `m::Real`: Mass of the planetary body in kilograms.
+```
+
+</details>
+
+<details>
+<summary><code>landing_position</code></summary>
+
+```text
+landing_position(x0, v0; kwargs...)
+
+Calculates the landing position of a particle starting at position `x0` (global spherical
+coordinates: radius, longitude, latitude), with initial velocity `v0` (local cartesian
+coordinates: x (east), y (north), z (up)), flying on a ballistic trajectory, i.e., only
+influenced by graviational forces. Returns the landing position as a tuple of global
+spherical coordinates (radius, longitude, latitude). Returns `(NaN, NaN, NaN)` if the
+particle escapes.
+
+# Arguments
+- `x0::Tuple` or `x0::AbstractVector` or `x0::AbstractPosition`: Initial position in global spherical coordinates.
+- `v0::Tuple` or `v0::AbstractVector` or `v0::AbstractVelocity`: Initial velocity in local cartesian coordinates.
+
+# Key-Word Arguments
+- `m::Real=LUNAR_MASS`: mass of central object (kg).
+```
+
+</details>
+
+<details>
+<summary><code>scale_height</code></summary>
+
+```text
+scale_height(T, m; kwargs..)
+
+Calculates the scale height of a particle with mass `m`, given the thermal energy
+based on the thermodynamic equilibrium temperature `T`, in the exosphere of a planetary
+body with radius `R` and mass `M`.
+
+The default values for the planetary body are corresponding to the Moon.
+
+# Arguments
+- `T::Real`: thermodynamic equilibrium temperature (K)
+- `m::Real`: mass of the particle (kg)
+
+# Key-Word Arguments
+- `R::Real=LUNAR_RADIUS`: radius of the planetary body (m)
+- `M::Real=LUNAR_MASS`: mass of the planetary body (kg)
+```
+
+</details>
+
+<details>
+<summary><code>time_of_flight</code></summary>
+
+```text
+time_of_flight(x0, v0; kwargs...)
+
+Calculates the time of flight of a particle on a ballistic trajectory, starting at position
+`x0` (global spherical coordinates: radius, longitude, latitude), with initial velocity `v0`
+(local cartesian coordinates: x (east), y (north), z (up)). Returns the time of flight in
+seconds. Returns `NaN` if the particle escapes.
+
+# Arguments
+- `x0::Tuple` or `x0::AbstractVector` or `x0::AbstractPosition`: Initial position in global spherical coordinates.
+- `v0::Tuple` or `v0::AbstractVector` or `v0::AbstractVelocity`: Initial velocity in local cartesian coordinates.
+
+# Key-Word Arguments
+- `m::Real=LUNAR_MASS`: mass of central object (kg).
+```
+
+</details>
+
+<details>
+<summary><code>trajectory</code></summary>
+
+```text
+trajectory(x0, v0; kwargs...)
+
+Calculate the trajectory of a particle starting at position `x0` (global cartesian
+coordinates), with initial velocity `v0` (global cartesian coordinates), given the
+acceleration function `ddx` (global cartesian coordinates). Returns a `ODESolution` object
+as the trajectory.
+
+# Arguments
+- `x0::Tuple` or `x0::AbstractVector` or `x0::AbstractPosition`: Initial position of the particle in global cartesian coordinates.
+- `v0::Tuple` or `v0::AbstractVector` or `v0::AbstractVelocity`: Initial velocity of the particle in global cartesian coordinates.
+
+# Key-Word Arguments
+- `alg=Tsit5()`: Numerical solver algorithm.
+- `ddx::Function=ddx_gravity`: Acceleration function of the particle in glob. cart. coords.
+- `rmin::Real=LUNAR_RADIUS`: Minimum radius of computational domain (m).
+- `rmax::Real=1e9`: Maximum radius of computational domain (m).
+- `tspan::Tuple=(0f0,1f10)`: Time span of the integration ((s), (s)).
+
+# Notes
+- 16-bit types are not accurate enough and will be promoted (no type-stability).
+- The integration terminates if either the minimum or maximum radius is exceeded or if the end of the time span is reached.
+```
+
+</details>
