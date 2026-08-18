@@ -149,7 +149,7 @@ The entries below reproduce the source docstrings for the API used on this page.
 <details>
 <summary><code>amu2kg</code></summary>
 
-```text
+```julia
 amu2kg(amu) -> Real
 
 Converts atomic mass unit `amu` into kilo gram.
@@ -163,7 +163,7 @@ Converts atomic mass unit `amu` into kilo gram.
 <details>
 <summary><code>AMU_Ar</code></summary>
 
-```text
+```julia
 AMU_Ar::Float64 = 39.8775
 
 Average atomic mass of argon in (u).
@@ -176,7 +176,7 @@ The value used is the average of the reported interval `[39.792, 39.963]` in (u)
 <details>
 <summary><code>AMU_H</code></summary>
 
-```text
+```julia
 AMU_H::Float64 = 1.007975
 
 Average atomic mass of hydrogen in (u).
@@ -189,7 +189,7 @@ The value used is the average of the reported interval `[1.00784, 1.00811]` in (
 <details>
 <summary><code>AMU_H2</code></summary>
 
-```text
+```julia
 AMU_H2::Float64
 
 Average molecular mass of molecular hydrogen in (u).
@@ -201,7 +201,7 @@ The value is an alias for `2 * AMU_H`.
 <details>
 <summary><code>AMU_H2O</code></summary>
 
-```text
+```julia
 AMU_H2O::Float64
 
 Average molecular mass of water in (u).
@@ -213,7 +213,7 @@ The value is an alias for `2 * AMU_H + AMU_O`.
 <details>
 <summary><code>AMU_He</code></summary>
 
-```text
+```julia
 AMU_He::Float64 = 4.002602
 
 Average atomic mass of helium in (u).
@@ -225,7 +225,7 @@ Value taken from [Prohaska et al.](https://doi.org/10.1515/pac-2019-0603).
 <details>
 <summary><code>AMU_Ne</code></summary>
 
-```text
+```julia
 AMU_Ne::Float64 = 20.1797
 
 Average atomic mass of neon in (u).
@@ -237,7 +237,7 @@ Value taken from [Prohaska et al.](https://doi.org/10.1515/pac-2019-0603).
 <details>
 <summary><code>AMU_O</code></summary>
 
-```text
+```julia
 AMU_O::Float64 = 15.9994
 
 Average atomic mass of oxygen in (u).
@@ -250,7 +250,7 @@ The value used is the average of the reported interval `[15.99903, 15.99977]` in
 <details>
 <summary><code>AMU_OH</code></summary>
 
-```text
+```julia
 AMU_OH::Float64
 
 Average molecular mass of hydroxyl radical in (u).
@@ -262,7 +262,7 @@ The value is an alias for `AMU_H + AMU_O`.
 <details>
 <summary><code>AVOGADRO_CONSTANT</code></summary>
 
-```text
+```julia
 AVOGADRO_CONSTANT::Float64 = 6.02214086e23
 
 Avogadro constant in (mol-1).
@@ -274,7 +274,7 @@ Value taken from the [NIST CODATA database](https://physics.nist.gov/cuu/Constan
 <details>
 <summary><code>BOLTZMANN_CONSTANT</code></summary>
 
-```text
+```julia
 BOLTZMANN_CONSTANT::Float64 = 1.380649e-23
 
 Boltzmann constant in (J K-1).
@@ -286,7 +286,7 @@ Value taken from the [NIST CODATA database](https://physics.nist.gov/cuu/Constan
 <details>
 <summary><code>ELEMENTARY_CHARGE</code></summary>
 
-```text
+```julia
 ELEMENTARY_CHARGE::Float64 = 1.602176634e-19
 
 Elementary charge in (C).
@@ -298,7 +298,7 @@ Value taken from the [NIST CODATA database](https://physics.nist.gov/cuu/Constan
 <details>
 <summary><code>eV2J</code></summary>
 
-```text
+```julia
 eV2J(eV) -> Real
 
 Converts energy in electron volt `eV` to joule.
@@ -312,7 +312,7 @@ Converts energy in electron volt `eV` to joule.
 <details>
 <summary><code>eV2kJpmol</code></summary>
 
-```text
+```julia
 eV2kJpmol(eV) -> Real
 
 Converts energy in electron volt `eV` to kilo joule per mole.
@@ -326,7 +326,7 @@ Converts energy in electron volt `eV` to kilo joule per mole.
 <details>
 <summary><code>GRAVITATIONAL_CONSTANT</code></summary>
 
-```text
+```julia
 GRAVITATIONAL_CONSTANT::Float64 = 6.67430e-11
 
 Gravitational constant in (m3 kg-1 s-2).
@@ -340,7 +340,7 @@ Value taken from the [NIST CODATA database](https://physics.nist.gov/cuu/Constan
 <details>
 <summary><code>J2eV</code></summary>
 
-```text
+```julia
 J2eV(J) -> Real
 
 Converts energy in joule `J` to electron volt.
@@ -354,7 +354,7 @@ Converts energy in joule `J` to electron volt.
 <details>
 <summary><code>kJpmol2eV</code></summary>
 
-```text
+```julia
 kJpmol2eV(kJpmol) -> Real
 
 Converts energy in kilo joule per mole `kJpmol` to electron volt.
@@ -368,7 +368,7 @@ Converts energy in kilo joule per mole `kJpmol` to electron volt.
 <details>
 <summary><code>limit_acos</code></summary>
 
-```text
+```julia
 limit_acos(x) -> Real
 
 Extends the `acos` function for input outside of `[-1,1]` through clipping.
@@ -382,7 +382,7 @@ Extends the `acos` function for input outside of `[-1,1]` through clipping.
 <details>
 <summary><code>local_solar_incidence_angle</code></summary>
 
-```text
+```julia
 local_solar_incidence_angle([S], lon, lat, slope, az, [decl])
 
 Calculate the local solar incidence angle based in selenocentric coordinates given as `lon`
@@ -403,7 +403,7 @@ type `S` can be used to convert the output to the desired type.
 <details>
 <summary><code>lon2LT</code></summary>
 
-```text
+```julia
 lon2LT(lon) -> Real
 
 Converts a subsolar longitude `lon` (in rad) into local time `LT`.
@@ -417,7 +417,7 @@ Converts a subsolar longitude `lon` (in rad) into local time `LT`.
 <details>
 <summary><code>LT2lon</code></summary>
 
-```text
+```julia
 LT2lon(LT) -> Real
 
 Converts a local time `LT` into a subsolar longitude `lon` (in rad).
@@ -431,7 +431,7 @@ Converts a local time `LT` into a subsolar longitude `lon` (in rad).
 <details>
 <summary><code>pclamp</code></summary>
 
-```text
+```julia
 pclamp(x, l, u) -> Real
 
 Performs a periodic clamp of `x` between `l` and `u`, i.e., it returns `x` if it is within
@@ -448,7 +448,7 @@ the bounds, otherwise it returns `l + mod(x - l, u - l)`.
 <details>
 <summary><code>PLANCK_CONSTANT</code></summary>
 
-```text
+```julia
 PLANCK_CONSTANT::Float64 = 6.62607015e-34
 
 Planck constant in (m2 kg s-1).
@@ -460,7 +460,7 @@ Value taken from the [NIST CODATA database](https://physics.nist.gov/cuu/Constan
 <details>
 <summary><code>projection_CHAMBERLAIN1963</code></summary>
 
-```text
+```julia
 projection_CHAMBERLAIN1963([S::Type{<:AbstractFloat},] r1::Real, r2::Real, M::Real, m::Real, T::Real; kwargs...)
 
 Calculates the projection fraction for a particles of mass `m` at radial distance `r2`,
@@ -486,7 +486,7 @@ equation (14) in Chamberlain (1963).
 <details>
 <summary><code>sgn</code></summary>
 
-```text
+```julia
 sgn(x) -> Real
 
 Returns the sign of `x` with the custom definition `sgn(0) = 1`.
@@ -500,7 +500,7 @@ Returns the sign of `x` with the custom definition `sgn(0) = 1`.
 <details>
 <summary><code>solar_incidence_angle</code></summary>
 
-```text
+```julia
 solar_incidence_angle([S], lon, lat)
 solar_incidence_angle([S], x)
 solar_incidence_angle([S], grid)
@@ -515,7 +515,7 @@ optional type `S` can be used to convert the output to the desired type.
 <details>
 <summary><code>STEFAN_BOLTZMANN_CONSTANT</code></summary>
 
-```text
+```julia
 STEFAN_BOLTZMANN_CONSTANT::Float64 = 5.670374419e-8
 
 Stefan-Boltzmann constant in (W m-2 K-4).
@@ -527,7 +527,7 @@ Value taken from the [NIST CODATA database](https://physics.nist.gov/cuu/Constan
 <details>
 <summary><code>UNIVERSAL_GAS_CONSTANT</code></summary>
 
-```text
+```julia
 UNIVERSAL_GAS_CONSTANT::Float64 = 8.314462618
 
 Universal gas constant in (J K-1 mol-1).

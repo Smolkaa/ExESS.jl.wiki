@@ -145,7 +145,8 @@ grid = Spherical2DGrid(LUNAR_RADIUS, 72, 36)
 T_surface = lunar_surface_temperatures_HURLEY2015(grid)
 ```
 
-The available temperature functions represent different data products or literature parameterizations rather than interchangeable physical assumptions. Select the model appropriate to the simulation and cite its source.
+> [!IMPORTANT]
+> The available temperature functions represent different data products or literature parameterizations rather than interchangeable physical assumptions. Select the model appropriate to the simulation and cite its source.
 
 Useful references include:
 
@@ -162,7 +163,7 @@ The entries below reproduce the source docstrings for the API used on this page.
 <details>
 <summary><code>CERES_DAY</code></summary>
 
-```text
+```julia
 CERES_DAY::Float64 = 32666.40
 
 Length of a (synodic) day on Ceres in (s).
@@ -173,7 +174,7 @@ Length of a (synodic) day on Ceres in (s).
 <details>
 <summary><code>CERES_MASS</code></summary>
 
-```text
+```julia
 CERES_MASS::Float64 = 9.393e20
 
 Mass of Ceres in (kg).
@@ -184,7 +185,7 @@ Mass of Ceres in (kg).
 <details>
 <summary><code>CERES_RADIUS</code></summary>
 
-```text
+```julia
 CERES_RADIUS::Float64 = 476e3
 
 Mean radius of Ceres in (m).
@@ -195,7 +196,7 @@ Mean radius of Ceres in (m).
 <details>
 <summary><code>LUNAR_DAY</code></summary>
 
-```text
+```julia
 LUNAR_DAY::Float64 = 2.55144300192e6
 
 Length of a day on the Moon, with respect to the Sun (also: synodic period), in (s).
@@ -206,7 +207,7 @@ Length of a day on the Moon, with respect to the Sun (also: synodic period), in 
 <details>
 <summary><code>LUNAR_g0</code></summary>
 
-```text
+```julia
 LUNAR_g0::Float64 = 1.6242654756205575
 
 Gravitational surface acceleration on the Moon in (m s-2).
@@ -219,7 +220,7 @@ This constant is a precalculated value based on: `G * m_M / r_M^2`, with the gra
 <details>
 <summary><code>LUNAR_MASS</code></summary>
 
-```text
+```julia
 LUNAR_MASS::Float64 = 7.346e22
 
 Mass of the Moon in (kg).
@@ -230,7 +231,7 @@ Mass of the Moon in (kg).
 <details>
 <summary><code>LUNAR_ORBITAL_PERIOD</code></summary>
 
-```text
+```julia
 LUNAR_ORBITAL_PERIOD::Float64 = 2.36059488e6
 
 Length of the orbital period of the Moon around Earth in (s).
@@ -241,7 +242,7 @@ Length of the orbital period of the Moon around Earth in (s).
 <details>
 <summary><code>LUNAR_RADIUS</code></summary>
 
-```text
+```julia
 LUNAR_RADIUS::Float64 = 1737400e0
 
 Radius of the Moon in (m) (volumetric mean).
@@ -252,7 +253,7 @@ Radius of the Moon in (m) (volumetric mean).
 <details>
 <summary><code>LUNAR_ROTATION_PERIOD</code></summary>
 
-```text
+```julia
 LUNAR_ROTATION_PERIOD::Float64 = 2.36059488e6
 
 Length of the revolution period of the Moon in (s).
@@ -263,7 +264,7 @@ Length of the revolution period of the Moon in (s).
 <details>
 <summary><code>lunar_surface_temperatures_CRIDER2002</code></summary>
 
-```text
+```julia
 lunar_surface_temperatures_CRIDER2002([S], x; kwargs...)
 lunar_surface_temperatures_CRIDER2002([S], lon, lat; kwargs...)
 lunar_surface_temperatures_CRIDER2002([S], grid; kwargs...)
@@ -283,7 +284,7 @@ well as a grid of points defined in `grid`.
 <details>
 <summary><code>lunar_surface_temperatures_DIVINER</code></summary>
 
-```text
+```julia
 lunar_surface_temperatures_DIVINER([S], lon0)
 lunar_surface_temperatures_DIVINER([S], lon0, lon, lat)
 lunar_surface_temperatures_DIVINER([S], lon0, x)
@@ -302,7 +303,7 @@ are in spherical, sub-solar coordinates.
 <details>
 <summary><code>lunar_surface_temperatures_DIVINER_avg</code></summary>
 
-```text
+```julia
 lunar_surface_temperatures_DIVINER_avg([S])
 lunar_surface_temperatures_DIVINER_avg([S], lon, lat)
 lunar_surface_temperatures_DIVINER_avg([S], x)
@@ -321,7 +322,7 @@ parameters are in spherical, sub-solar coordinates, with the longitude `lon` in 
 <details>
 <summary><code>lunar_surface_temperatures_HURLEY2015</code></summary>
 
-```text
+```julia
 lunar_surface_temperatures_HURLEY2015([S], x)
 lunar_surface_temperatures_HURLEY2015([S], lon, lat)
 lunar_surface_temperatures_HURLEY2015([S], grid)
@@ -339,7 +340,7 @@ al. 2015. The input parameters are in spherical, sub-solar coordinates, with the
 <details>
 <summary><code>MERCURY_DAY</code></summary>
 
-```text
+```julia
 MERCURY_DAY::Float64 = 1.520136e7
 
 Length of a day on Mercury in (s). Equivalent to approx. 175.9417 Earth days.
@@ -350,7 +351,7 @@ Length of a day on Mercury in (s). Equivalent to approx. 175.9417 Earth days.
 <details>
 <summary><code>MERCURY_MASS</code></summary>
 
-```text
+```julia
 MERCURY_MASS::Float64 = 3.3010e23
 
 Mass of Mercury in (kg).
@@ -361,7 +362,7 @@ Mass of Mercury in (kg).
 <details>
 <summary><code>MERCURY_ORBITAL_ECCENTRICITY</code></summary>
 
-```text
+```julia
 MERCURY_ORBITAL_ECCENTRICITY::Float64 = 0.2056
 
 Orbital eccentricity of Mercury.
@@ -372,7 +373,7 @@ Orbital eccentricity of Mercury.
 <details>
 <summary><code>MERCURY_ORBITAL_PERIOD</code></summary>
 
-```text
+```julia
 MERCURY_ORBITAL_PERIOD::Float64 = 7.77333024e6
 
 Orbital period of Mercury in (s). Equivalent to 87.9691 Earth days.
@@ -383,7 +384,7 @@ Orbital period of Mercury in (s). Equivalent to 87.9691 Earth days.
 <details>
 <summary><code>MERCURY_PERIHELION</code></summary>
 
-```text
+```julia
 MERCURY_PERIHELION::Float64 = 46e9
 
 Perihelion distance of Mercury in (m).
@@ -394,7 +395,7 @@ Perihelion distance of Mercury in (m).
 <details>
 <summary><code>MERCURY_RADIUS</code></summary>
 
-```text
+```julia
 MERCURY_RADIUS::Float64 = 2439.7e3
 
 Radius of Mercury in (m) (volumetric mean).
@@ -405,7 +406,7 @@ Radius of Mercury in (m) (volumetric mean).
 <details>
 <summary><code>MERCURY_ROTATION_PERIOD</code></summary>
 
-```text
+```julia
 MERCURY_ROTATION_PERIOD::Float64 = 5.0670144e6
 
 Length of a rotation period of Mercury in (s). Equivalent to 58.646 Earth days.
@@ -416,7 +417,7 @@ Length of a rotation period of Mercury in (s). Equivalent to 58.646 Earth days.
 <details>
 <summary><code>MERCURY_SEMI_MAJOR_AXIS</code></summary>
 
-```text
+```julia
 MERCURY_SEMI_MAJOR_AXIS::Float64 = 57.909e9
 
 Semi-major axis of Mercury's orbit in (m).
@@ -427,7 +428,7 @@ Semi-major axis of Mercury's orbit in (m).
 <details>
 <summary><code>mercury_surface_temperatures</code></summary>
 
-```text
+```julia
 mercury_surface_temperatures([S], lon, lat, TAA; kwargs...)
 
 # Arguments
@@ -453,7 +454,7 @@ mercury_surface_temperatures([S], lon, lat, TAA; kwargs...)
 <details>
 <summary><code>MERCURY_SYNODIC_ROTATION_PERIOD</code></summary>
 
-```text
+```julia
 MERCURY_SYNODIC_ROTATION_PERIOD::Float64 = 1.520136e7
 
 Length of a synodic period (one day) of Mercury in (s). Equivalent to approx. 175.9417 Earth days.

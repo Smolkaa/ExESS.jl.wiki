@@ -13,7 +13,8 @@ Pkg.add(url="https://github.com/Smolkaa/ExESS.jl.git")
 using ExESS
 ```
 
-New users should start with **[[Getting Started]]**.
+> [!TIP]
+> New users should start with **[[Getting Started]]**.
 
 ## Wiki
 

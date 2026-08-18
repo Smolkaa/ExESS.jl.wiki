@@ -51,7 +51,8 @@ for (x, Δt) in zip(X_cart, dt)
 end
 ```
 
-This shadow test is only an example; adapt it when using another reference frame, body shape, or illumination geometry. Likewise, the ionization rate should be chosen for the species, solar conditions, and heliocentric distance used in the simulation.
+> [!WARNING]
+> This shadow test is only an example; adapt it when using another reference frame, body shape, or illumination geometry. Likewise, the ionization rate should be chosen for the species, solar conditions, and heliocentric distance used in the simulation.
 
 The lunar-helium example uses this same exponential survival-probability approach with an illumination check.
 
@@ -96,7 +97,7 @@ The entries below reproduce the source docstrings for the API used on this page.
 <details>
 <summary><code>MBFluxVelocityDistribution</code></summary>
 
-```text
+```julia
 MBFluxVelocityDistribution(T, m)
 
 Custom struct defining a (3D) Maxwell-Boltzmann flux velocity distribution, based on the temperature `T` in (K) and the mass `m` in (kg).
@@ -115,7 +116,7 @@ Custom struct defining a (3D) Maxwell-Boltzmann flux velocity distribution, base
 <details>
 <summary><code>MBVelocityDistribution</code></summary>
 
-```text
+```julia
 MBVelocityDistribution(T, m)
 
 Custom struct defining a (3D) Maxwell-Boltzmann velocity distribution, based on the temperature `T` in (K) and the mass `m` in (kg).

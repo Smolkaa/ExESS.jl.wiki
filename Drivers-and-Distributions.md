@@ -35,7 +35,8 @@ Available types:
 | `MBFluxSpeedDistribution` | Flux-weighted speed |
 | `MBFluxVelocityDistribution` | Flux-weighted 3-D velocity |
 
-The non-flux Maxwell-Boltzmann forms weight samples according to the thermal distribution itself. A **flux** distribution additionally weights particles by the rate at which they cross a surface, so faster outward-moving particles contribute more strongly. For particles emitted thermally through a surface into an exosphere, the flux form is usually the relevant launch distribution.
+> [!TIP]
+> The non-flux Maxwell-Boltzmann forms weight samples according to the thermal distribution itself. A **flux** distribution additionally weights particles by the rate at which they cross a surface, so faster outward-moving particles contribute more strongly. For particles emitted thermally through a surface into an exosphere, the flux form is usually the relevant launch distribution.
 
 ```julia
 m = amu2kg(AMU_He)
@@ -187,7 +188,7 @@ The entries below reproduce the source docstrings for the API used on this page.
 <details>
 <summary><code>arrhenius</code></summary>
 
-```text
+```julia
 arrhenius([S], [A], T, Ea)
 
 Implementation of the Arrhenius Equation, with the pre-exponential factor `A`, the
@@ -211,7 +212,7 @@ constant `k_B`, and Planck's constant `h`.
 <details>
 <summary><code>cdf</code></summary>
 
-```text
+```julia
 cdf([S], d, [l], u) -> Real
 
 Computes the cumulative distribution function (CDF) of the distribution `d` between the
@@ -232,7 +233,7 @@ limit is assumed to be the minimum value of the distribution. Additionally accep
 <details>
 <summary><code>diffusion_time</code></summary>
 
-```text
+```julia
 diffusion_time([S], h, D0, T, E)
 
 Calculates the time scale of diffusive transport of a species over a distance of `h` in (m),
@@ -257,7 +258,7 @@ the Arrhenius law. See the function `arrhenius` for more information.
 <details>
 <summary><code>EqualSurfaceDistribution</code></summary>
 
-```text
+```julia
 EqualSurfaceDistribution{S<:AbstractFloat}
 EqualSurfaceDistribution(r)
 
@@ -280,7 +281,7 @@ The distribution is to be used with the statistic functions:
 <details>
 <summary><code>MBAzimuthDistribution</code></summary>
 
-```text
+```julia
 MBAzimuthDistribution(T, m)
 
 Custom struct defining a (3D) Maxwell-Boltzmann azimuth angle distribution, based on the temperature `T` in (K) and the mass `m` in (kg).
@@ -299,7 +300,7 @@ Custom struct defining a (3D) Maxwell-Boltzmann azimuth angle distribution, base
 <details>
 <summary><code>MBElevationDistribution</code></summary>
 
-```text
+```julia
 MBElevationDistribution(T, m)
 
 Custom struct defining a (3D) Maxwell-Boltzmann elevation angle distribution, based on the temperature `T` in (K) and the mass `m` in (kg).
@@ -318,7 +319,7 @@ Custom struct defining a (3D) Maxwell-Boltzmann elevation angle distribution, ba
 <details>
 <summary><code>MBFluxAzimuthDistribution</code></summary>
 
-```text
+```julia
 MBFluxAzimuthDistribution(T, m)
 
 Custom struct defining a (3D) Maxwell-Boltzmann flux azimuth angle distribution, based on the temperature `T` in (K) and the mass `m` in (kg).
@@ -337,7 +338,7 @@ Custom struct defining a (3D) Maxwell-Boltzmann flux azimuth angle distribution,
 <details>
 <summary><code>MBFluxElevationDistribution</code></summary>
 
-```text
+```julia
 MBFluxElevationDistribution(T, m)
 
 Custom struct defining a (3D) Maxwell-Boltzmann flux elevation angle distribution, based on the temperature `T` in (K) and the mass `m` in (kg).
@@ -356,7 +357,7 @@ Custom struct defining a (3D) Maxwell-Boltzmann flux elevation angle distributio
 <details>
 <summary><code>MBFluxSpeedDistribution</code></summary>
 
-```text
+```julia
 MBFluxSpeedDistribution(T, m)
 
 Custom struct defining a (3D) Maxwell-Boltzmann flux speed distribution, based on the temperature `T` in (K) and the mass `m` in (kg).
@@ -375,7 +376,7 @@ Custom struct defining a (3D) Maxwell-Boltzmann flux speed distribution, based o
 <details>
 <summary><code>MBFluxVelocityDistribution</code></summary>
 
-```text
+```julia
 MBFluxVelocityDistribution(T, m)
 
 Custom struct defining a (3D) Maxwell-Boltzmann flux velocity distribution, based on the temperature `T` in (K) and the mass `m` in (kg).
@@ -394,7 +395,7 @@ Custom struct defining a (3D) Maxwell-Boltzmann flux velocity distribution, base
 <details>
 <summary><code>MBSpeedDistribution</code></summary>
 
-```text
+```julia
 MBSpeedDistribution(T, m)
 
 Custom struct defining a (3D) Maxwell-Boltzmann speed distribution, based on the temperature `T` in (K) and the mass `m` in (kg).
@@ -413,7 +414,7 @@ Custom struct defining a (3D) Maxwell-Boltzmann speed distribution, based on the
 <details>
 <summary><code>MBVelocityDistribution</code></summary>
 
-```text
+```julia
 MBVelocityDistribution(T, m)
 
 Custom struct defining a (3D) Maxwell-Boltzmann velocity distribution, based on the temperature `T` in (K) and the mass `m` in (kg).
@@ -432,7 +433,7 @@ Custom struct defining a (3D) Maxwell-Boltzmann velocity distribution, based on 
 <details>
 <summary><code>mean</code></summary>
 
-```text
+```julia
 mean([S], d) -> Real
 
 `Statistics.mean` extension. Computes the mean of the distribution `d`. Additionally accepts
@@ -448,7 +449,7 @@ a type `S` to cast the result to a specific floating point type.
 <details>
 <summary><code>mode</code></summary>
 
-```text
+```julia
 mode([S], d) -> Real
 
 Computes the mode of the distribution `d`. Additionally accepts a type `S` to cast the
@@ -464,7 +465,7 @@ result to a specific floating point type.
 <details>
 <summary><code>pdf</code></summary>
 
-```text
+```julia
 pdf([S], d, x) -> Real
 
 Computes the probability density function (PDF) of the distribution `d` at the value `x`.
@@ -482,7 +483,7 @@ format of the value `x` depends on the distribution type.
 <details>
 <summary><code>PSDSpeedDistribution</code></summary>
 
-```text
+```julia
 PSDSpeedDistribution(T, m, [v0=575], [k=1.7f0])
 
 Custom struct defining a Weibull distribution to describe the speed distribution of
@@ -512,7 +513,7 @@ Defined following functions are defined for the distribution: `pdf`, `cdf`, `ran
 <details>
 <summary><code>rand</code></summary>
 
-```text
+```julia
 rand([S], d, [N])
 
 `Base.rand` extension. Generates a random value from the distribution `d`. Additionally
@@ -530,7 +531,7 @@ to generate `N` random samples automatically.
 <details>
 <summary><code>rms</code></summary>
 
-```text
+```julia
 rms([S], d) -> Real
 
 Computes the root mean square (RMS) of the distribution `d`. Additionally accepts a type
@@ -546,7 +547,7 @@ Computes the root mean square (RMS) of the distribution `d`. Additionally accept
 <details>
 <summary><code>SolarSurfaceDistribution</code></summary>
 
-```text
+```julia
 SolarSurfaceDistribution{S<:AbstractFloat}
 SolarSurfaceDistribution(r)
 

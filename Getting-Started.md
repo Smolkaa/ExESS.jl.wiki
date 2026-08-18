@@ -29,7 +29,8 @@ v0 = LocalCartesianVelocity(
 )
 ```
 
-The small radial offset places the numerical initial condition just above the default lower boundary. The physical meaning of the axes is determined by the reference frame you choose; see **[[Coordinates and Conventions]]**.
+> [!NOTE]
+> The small radial offset places the numerical initial condition just above the default lower boundary. The physical meaning of the axes is determined by the reference frame you choose; see **[[Coordinates and Conventions]]**.
 
 ## 3. Integrate the trajectory
 
@@ -113,7 +114,8 @@ x0 = GlobalSphericalPosition(
 sol = trajectory(x0, v0)
 ```
 
-This is a **building block**, not a complete physical model. A full simulation must also specify the particle source rate, surface interaction model, loss processes, spatial/temporal boundary conditions, and normalization.
+> [!IMPORTANT]
+> This is a **building block**, not a complete physical model. A full simulation must also specify the particle source rate, surface interaction model, loss processes, spatial/temporal boundary conditions, and normalization.
 
 The pattern is similar to the lunar-helium Monte Carlo example: particles are introduced at the surface, thermally launched, propagated through the exosphere, and sampled along their trajectories before the next surface interaction.
 
@@ -142,7 +144,7 @@ The entries below reproduce the source docstrings for the API used on this page.
 <details>
 <summary><code>amu2kg</code></summary>
 
-```text
+```julia
 amu2kg(amu) -> Real
 
 Converts atomic mass unit `amu` into kilo gram.
@@ -156,7 +158,7 @@ Converts atomic mass unit `amu` into kilo gram.
 <details>
 <summary><code>AMU_He</code></summary>
 
-```text
+```julia
 AMU_He::Float64 = 4.002602
 
 Average atomic mass of helium in (u).
@@ -168,7 +170,7 @@ Value taken from [Prohaska et al.](https://doi.org/10.1515/pac-2019-0603).
 <details>
 <summary><code>GlobalCartesianPosition</code></summary>
 
-```text
+```julia
 [1] GlobalCartesianPosition(x::Real, y::Real, z::Real)
 [2] GlobalCartesianPosition(X::Tuple)
 [3] GlobalCartesianPosition(X::AbstractVector)
@@ -188,7 +190,7 @@ In a planetary context, global cartesian coordinates are defined as follows:
 <details>
 <summary><code>GlobalCartesianVelocity</code></summary>
 
-```text
+```julia
 [1] GlobalCartesianVelocity(x::Real, y::Real, z::Real)
 [3] GlobalCartesianVelocity(V::Tuple)
 [4] GlobalCartesianVelocity(V::AbstractVector)
@@ -212,7 +214,7 @@ In a planetary context, global cartesian coordinates are defined as follows:
 <details>
 <summary><code>GlobalSphericalPosition</code></summary>
 
-```text
+```julia
 [1] GlobalSphericalPosition(r::Real, theta::Real, phi::Real)
 [2] GlobalSphericalPosition(X::Tuple)
 [3] GlobalSphericalPosition(X::AbstractVector)
@@ -234,7 +236,7 @@ The subsolar point is defined as `R, 0, 0` where `R` is the radius of the centra
 <details>
 <summary><code>landing_position</code></summary>
 
-```text
+```julia
 landing_position(x0, v0; kwargs...)
 
 Calculates the landing position of a particle starting at position `x0` (global spherical
@@ -257,7 +259,7 @@ particle escapes.
 <details>
 <summary><code>LocalCartesianVelocity</code></summary>
 
-```text
+```julia
 [1] LocalCartesianVelocity(x::Real, y::Real, z::Real)
 [2] LocalCartesianVelocity(V::Tuple)
 [3] LocalCartesianVelocity(V::AbstractVector)
@@ -281,7 +283,7 @@ In planetary contexts, local cartesian coordinates are defined as follows:
 <details>
 <summary><code>lunar_surface_temperatures_HURLEY2015</code></summary>
 
-```text
+```julia
 lunar_surface_temperatures_HURLEY2015([S], x)
 lunar_surface_temperatures_HURLEY2015([S], lon, lat)
 lunar_surface_temperatures_HURLEY2015([S], grid)
@@ -299,7 +301,7 @@ al. 2015. The input parameters are in spherical, sub-solar coordinates, with the
 <details>
 <summary><code>MBFluxVelocityDistribution</code></summary>
 
-```text
+```julia
 MBFluxVelocityDistribution(T, m)
 
 Custom struct defining a (3D) Maxwell-Boltzmann flux velocity distribution, based on the temperature `T` in (K) and the mass `m` in (kg).
@@ -318,7 +320,7 @@ Custom struct defining a (3D) Maxwell-Boltzmann flux velocity distribution, base
 <details>
 <summary><code>SolarSurfaceDistribution</code></summary>
 
-```text
+```julia
 SolarSurfaceDistribution{S<:AbstractFloat}
 SolarSurfaceDistribution(r)
 
@@ -339,7 +341,7 @@ The distribution is to be used with the statistic functions `cdf`, `pdf`, and `r
 <details>
 <summary><code>time_of_flight</code></summary>
 
-```text
+```julia
 time_of_flight(x0, v0; kwargs...)
 
 Calculates the time of flight of a particle on a ballistic trajectory, starting at position
@@ -360,7 +362,7 @@ seconds. Returns `NaN` if the particle escapes.
 <details>
 <summary><code>trajectory</code></summary>
 
-```text
+```julia
 trajectory(x0, v0; kwargs...)
 
 Calculate the trajectory of a particle starting at position `x0` (global cartesian

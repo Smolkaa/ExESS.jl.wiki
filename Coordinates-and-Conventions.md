@@ -136,7 +136,7 @@ The entries below reproduce the source docstrings for the API used on this page.
 <details>
 <summary><code>azimuth</code></summary>
 
-```text
+```julia
 azimuth([S], x)
 
 Calculate the azimuth angle in (rad) of the tuple/vector `x`. The optional argument `S` can
@@ -148,7 +148,7 @@ be provided to cast the result to a specific type.
 <details>
 <summary><code>elevation</code></summary>
 
-```text
+```julia
 elevation([S], x)
 
 Calculate the elevation angle in (rad) of the tuple/vector `x`. The optional argument `S`
@@ -160,7 +160,7 @@ can be provided to cast the result to a specific type.
 <details>
 <summary><code>GlobalCartesianPosition</code></summary>
 
-```text
+```julia
 [1] GlobalCartesianPosition(x::Real, y::Real, z::Real)
 [2] GlobalCartesianPosition(X::Tuple)
 [3] GlobalCartesianPosition(X::AbstractVector)
@@ -180,7 +180,7 @@ In a planetary context, global cartesian coordinates are defined as follows:
 <details>
 <summary><code>GlobalCartesianVelocity</code></summary>
 
-```text
+```julia
 [1] GlobalCartesianVelocity(x::Real, y::Real, z::Real)
 [3] GlobalCartesianVelocity(V::Tuple)
 [4] GlobalCartesianVelocity(V::AbstractVector)
@@ -204,7 +204,7 @@ In a planetary context, global cartesian coordinates are defined as follows:
 <details>
 <summary><code>GlobalSphericalPosition</code></summary>
 
-```text
+```julia
 [1] GlobalSphericalPosition(r::Real, theta::Real, phi::Real)
 [2] GlobalSphericalPosition(X::Tuple)
 [3] GlobalSphericalPosition(X::AbstractVector)
@@ -226,7 +226,7 @@ The subsolar point is defined as `R, 0, 0` where `R` is the radius of the centra
 <details>
 <summary><code>LocalCartesianPosition</code></summary>
 
-```text
+```julia
 [1] LocalCartesianPosition(x::Real, y::Real, z::Real)
 [2] LocalCartesianPosition(X::Tuple)
 [3] LocalCartesianPosition(X::AbstractVector)

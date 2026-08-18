@@ -102,7 +102,8 @@ Other 3-D variants:
 values2 = mapgrid(values1, grid1, grid2)
 ```
 
-`mapgrid` uses grid-index lookup and does not interpolate between cells.
+> [!NOTE]
+> `mapgrid` uses grid-index lookup and does not interpolate between cells.
 
 ## Use grids with model functions
 
@@ -159,7 +160,7 @@ The entries below reproduce the source docstrings for the API used on this page.
 <details>
 <summary><code>areas</code></summary>
 
-```text
+```julia
 areas([T], grid)
 
 Returns the surface area of each grid element in `grid`. If `grid` is three-dimensional,
@@ -172,7 +173,7 @@ to control the output type of the areas.
 <details>
 <summary><code>coord2idx</code></summary>
 
-```text
+```julia
 coord2idx(grid, coord)
 coord2idx(grid, [r], lon, lat)
 
@@ -195,7 +196,7 @@ vectors of the same length.
 <details>
 <summary><code>coords</code></summary>
 
-```text
+```julia
 coords([T], grid)
 
 Returns the coordinates of each grid element in `grid`. The optional type `T` can be used to
@@ -207,7 +208,7 @@ control the output type of the coordinates.
 <details>
 <summary><code>mapgrid</code></summary>
 
-```text
+```julia
 mapgrid(x, grid_from, grid_to)
 
 Maps the values of `x` at the coordinates defined on `grid_from` to the coordinates defined
@@ -225,7 +226,7 @@ The function **does not** interpolate the values of `x` between the grid element
 <details>
 <summary><code>Spherical2DGrid</code></summary>
 
-```text
+```julia
 struct Spherical2DGrid{T<:AbstractFloat} <: AbstractSpherical2DGrid end
 Spherical2DGrid([T,] r, N_lon, N_lat; kwargs...)
 
@@ -248,7 +249,7 @@ a sphere of radius `r`.
 <details>
 <summary><code>Spherical2DGrid_EqSim</code></summary>
 
-```text
+```julia
 struct Spherical2DGrid_EqSim{T<:AbstractFloat} <: AbstractSpherical2DGrid end
 Spherical2DGrid_EqSim([T,] r, N_lon, N_lat; kwargs...)
 
@@ -271,7 +272,7 @@ the upper hemisphere with radius `r`, assuming equatorial symmetry.
 <details>
 <summary><code>Spherical2DGrid_HEALPix</code></summary>
 
-```text
+```julia
 [1] struct Spherical2DGrid_HEALPix{T<:AbstractFloat} <: AbstractSpherical2DGrid_HEALPix
 [2] Spherical2DGrid_HEALPix([T::Type,] r::Real, k::Int64)
 
@@ -291,7 +292,7 @@ instead determined by the number of rings `k`: `N = 12*k^2`.
 <details>
 <summary><code>Spherical2DGrid_Reduced</code></summary>
 
-```text
+```julia
 struct Spherical2DGrid_Reduced{T<:AbstractFloat} <: AbstractSpherical2DGrid end
 Spherical2DGrid_Reduced([T,] r, N_lat; kwargs...)
 
@@ -314,7 +315,7 @@ equal `(lonrange[2]-lonrange[1])*r*cos(lat)/N_lon` grid element lengths.
 <details>
 <summary><code>Spherical2DGrid_Reduced_EqSim</code></summary>
 
-```text
+```julia
 struct Spherical2DGrid_Reduced_EqSim{T<:AbstractFloat} <: AbstractSpherical2DGrid end
 Spherical2DGrid_Reduced_EqSim([T,] r, N_lat; kwargs...)
 
@@ -338,7 +339,7 @@ the longitude direction to have approximately equal
 <details>
 <summary><code>Spherical2DGrid_Spiral</code></summary>
 
-```text
+```julia
 [1] struct Spherical2DGrid_Spiral{T<:AbstractFloat} <: AbstractSpherical2DGrid_Spiral end
 [2] Spherical2DGrid_Spiral([T::Type,] r::Real, N::Integer)
 
@@ -353,7 +354,7 @@ assumes a prefectly equal distribution of points.
 <details>
 <summary><code>Spherical3DGrid</code></summary>
 
-```text
+```julia
 Spherical3DGrid([T], r, [h,] N_lon, N_lat; kwargs...)
 
 Global structured volume grid (3D) of type `GlobalSphericalPosition` over a sphere/hemisphere with radial layers. Radial distances can also be specified directly by a vector of radial coordinates `r`.
@@ -379,7 +380,7 @@ Global structured volume grid (3D) of type `GlobalSphericalPosition` over a sphe
 <details>
 <summary><code>Spherical3DGrid_EqSim</code></summary>
 
-```text
+```julia
 Spherical3DGrid_EqSim([T], r, [h,] N_lon, N_lat; kwargs...)
 
 Global, structured, equatorially symmetric volume grid (3D) of type `GlobalSphericalPosition` over a sphere/hemisphere with radial layers. Radial distances can also be specified directly by a vector of radial coordinates `r`.
@@ -405,7 +406,7 @@ Global, structured, equatorially symmetric volume grid (3D) of type `GlobalSpher
 <details>
 <summary><code>Spherical3DGrid_Reduced</code></summary>
 
-```text
+```julia
 Spherical3DGrid_Reduced([T], r, [h,] N_lat; kwargs...)
 
 Global, structured, reduced volume grid (3D) of type `GlobalSphericalPosition` over a sphere/hemisphere with radial layers. Radial distances can also be specified directly by a vector of radial coordinates `r`.
@@ -430,7 +431,7 @@ Global, structured, reduced volume grid (3D) of type `GlobalSphericalPosition` o
 <details>
 <summary><code>Spherical3DGrid_Reduced_EqSim</code></summary>
 
-```text
+```julia
 Spherical3DGrid_Reduced_EqSim([T], r, [h,] N_lat; kwargs...)
 
 Global, structured, reduced, equatorially symmetric volume grid (3D) of type `GlobalSphericalPosition` over a sphere/hemisphere with radial layers. Radial distances can also be specified directly by a vector of radial coordinates `r`.
@@ -455,7 +456,7 @@ Global, structured, reduced, equatorially symmetric volume grid (3D) of type `Gl
 <details>
 <summary><code>surfacecoords</code></summary>
 
-```text
+```julia
 surfacecoords([T], grid)
 
 Returns the surface coordinates of each grid element in `grid`. The optional type `T` can be
@@ -467,7 +468,7 @@ used to control the output type of the coordinates.
 <details>
 <summary><code>volumes</code></summary>
 
-```text
+```julia
 volumes([T], grid)
 
 Returns the volume of each grid element in `grid`. The optional type `T` can be used to

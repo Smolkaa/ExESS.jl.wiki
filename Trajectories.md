@@ -29,7 +29,8 @@ Important keyword arguments:
 | `rmax` | `1e9` | Outer radial boundary [m] |
 | `tspan` | `(0f0, 1f10)` | Integration interval [s] |
 
-Additional keyword arguments are passed to the SciML solver. The integration stops at `rmin`, `rmax`, or the end of `tspan`.
+> [!NOTE]
+> Additional keyword arguments are passed to the SciML solver. The integration stops at `rmin`, `rmax`, or the end of `tspan`.
 
 ### Read the solution
 
@@ -177,7 +178,7 @@ The entries below reproduce the source docstrings for the API used on this page.
 <details>
 <summary><code>ddx_gravity</code></summary>
 
-```text
+```julia
 ddx_gravity(x; kwargs...)
 
 Acceleration function for gravity. Assumes a global cartesian coordinate system, which is
@@ -195,7 +196,7 @@ centered at the center of the central object.
 <details>
 <summary><code>escape_velocity</code></summary>
 
-```text
+```julia
 escape_velocity(r, m)
 
 Calculates the magnitude of the escape velocity for an orbital radius `r` and body mass `m`.
@@ -210,7 +211,7 @@ Calculates the magnitude of the escape velocity for an orbital radius `r` and bo
 <details>
 <summary><code>landing_position</code></summary>
 
-```text
+```julia
 landing_position(x0, v0; kwargs...)
 
 Calculates the landing position of a particle starting at position `x0` (global spherical
@@ -233,7 +234,7 @@ particle escapes.
 <details>
 <summary><code>scale_height</code></summary>
 
-```text
+```julia
 scale_height(T, m; kwargs..)
 
 Calculates the scale height of a particle with mass `m`, given the thermal energy
@@ -256,7 +257,7 @@ The default values for the planetary body are corresponding to the Moon.
 <details>
 <summary><code>time_of_flight</code></summary>
 
-```text
+```julia
 time_of_flight(x0, v0; kwargs...)
 
 Calculates the time of flight of a particle on a ballistic trajectory, starting at position
@@ -277,7 +278,7 @@ seconds. Returns `NaN` if the particle escapes.
 <details>
 <summary><code>trajectory</code></summary>
 
-```text
+```julia
 trajectory(x0, v0; kwargs...)
 
 Calculate the trajectory of a particle starting at position `x0` (global cartesian
