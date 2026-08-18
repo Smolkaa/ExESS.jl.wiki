@@ -245,7 +245,7 @@ Local cartesian coordinates are defined as follows:
 <details>
 <summary><code>LocalCartesianVelocity</code></summary>
 
-```text
+```julia
 [1] LocalCartesianVelocity(x::Real, y::Real, z::Real)
 [2] LocalCartesianVelocity(V::Tuple)
 [3] LocalCartesianVelocity(V::AbstractVector)
@@ -269,7 +269,7 @@ In planetary contexts, local cartesian coordinates are defined as follows:
 <details>
 <summary><code>rotate_x</code></summary>
 
-```text
+```julia
 rotate_x(x, a)
 
 Rotates a cartesian tuple/vector `x` around the x-axis by the angle `a` in (rad).
@@ -280,7 +280,7 @@ Rotates a cartesian tuple/vector `x` around the x-axis by the angle `a` in (rad)
 <details>
 <summary><code>rotate_y</code></summary>
 
-```text
+```julia
 rotate_y(x, a)
 
 Rotates a cartesian tuple/vector `x` around the y-axis by the angle `a` in (rad).
@@ -291,7 +291,7 @@ Rotates a cartesian tuple/vector `x` around the y-axis by the angle `a` in (rad)
 <details>
 <summary><code>rotate_z</code></summary>
 
-```text
+```julia
 rotate_z(x, a)
 
 Rotates a cartesian tuple/vector `x` around the z-axis by the angle `a` in (rad).
@@ -302,10 +302,10 @@ Rotates a cartesian tuple/vector `x` around the z-axis by the angle `a` in (rad)
 <details>
 <summary><code>speed</code></summary>
 
-```text
+```julia
 speed([S], v)
 
-Calculate the speed in (m s-1) of the velocity vector `v` in (m s-1). The optional argument
+Calculate the speed in (m s-1) of the velocity vector `v` in (m s-1). The optional argument  
 `S` can be provided to cast the result to a specific type.
 ```
 
@@ -314,7 +314,7 @@ Calculate the speed in (m s-1) of the velocity vector `v` in (m s-1). The option
 <details>
 <summary><code>zenith</code></summary>
 
-```text
+```julia
 zenith([S], x)
 
 Calculate the zenith angle in (rad) of the the vector `x`. The optional argument `S` can
@@ -328,29 +328,3 @@ be provided to cast the result to a specific type.
 
 
 The following code example shows a workflow that posts a welcome comment on a pull request when it is opened.
-
-```yaml annotate
-# The name of the workflow as it will appear in the "Actions" tab of the GitHub repository.
-name: Post welcome comment
-# The `on` keyword lets you define the events that trigger when the workflow is run.
-on:
-  # Add the `pull_request` event, so that the workflow runs automatically
-  # every time a pull request is created.
-  pull_request:
-    types: [opened]
-# Modifies the default permissions granted to `GITHUB_TOKEN`.
-permissions:
-  pull-requests: write
-# Defines a job with the ID `build` that is stored within the `jobs` key.
-jobs:
-  build:
-    name: Post welcome comment
-    # Configures the operating system the job runs on.
-    runs-on: ubuntu-latest
-    # The `run` keyword tells the job to execute a command on the runner.
-    steps:
-      - run: gh pr comment $PR_URL --body "Welcome to the repository!"
-        env:
-          GH_TOKEN: $
-          PR_URL: $
-```
