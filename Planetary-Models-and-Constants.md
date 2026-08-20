@@ -291,7 +291,7 @@ lunar_surface_temperatures_DIVINER([S], lon0, x)
 lunar_surface_temperatures_DIVINER([S], lon0, grid)
 
 Returns the Diviner measurements based lunar surface temperatures, with the subsolar point
-shifted by `lon0` (in radians) in the range of (0, 2π) from the center. The input parameters
+shifted by `lon0` (in radians) in the range of (0, 2 * pi) from the center. The input parameters
 are in spherical, sub-solar coordinates.
 
 # References
@@ -311,7 +311,7 @@ lunar_surface_temperatures_DIVINER_avg([S], grid)
 
 Returns the Diviner measurements based averaged lunar surface temperatures. The input
 parameters are in spherical, sub-solar coordinates, with the longitude `lon` in the range
-(-π, π) and the latitude `lat` in the range (-π/2, π/2).
+(-pi, pi) and the latitude `lat` in the range (-pi/2, pi/2).
 
 # References
 - Williams, J.-P., Paige, D. A., Greenhagen, B. T., & Sefton-Nash, E. (2017). The global surface temperatures of the Moon as measured by the Diviner Lunar Radiometer Experiment. Icarus, 283, 300--325. DOI: 10.1016/j.icarus.2016.08.012
@@ -329,7 +329,7 @@ lunar_surface_temperatures_HURLEY2015([S], grid)
 
 Calculates the lunar surface temperatures based on the analytic formula given in Hurley et
 al. 2015. The input parameters are in spherical, sub-solar coordinates, with the longitude
-`lon` in the range (-π, π) and the latitude `lat` in the range (-π/2, π/2).
+`lon` in the range (-pi, pi) and the latitude `lat` in the range (-pi/2, pi/2).
 
 # References
 - Hurley et al. (2015), An analytic function of lunar surface temperature for exospheric modeling, DOI: 10.1016/j.icarus.2014.08.043
@@ -433,9 +433,9 @@ mercury_surface_temperatures([S], lon, lat, TAA; kwargs...)
 
 # Arguments
 - (optional) `S::Type{<:AbstractFloat}`: Output type.
-- `lon::Real` or `lon::AbstractVector`: Longitude(s) in the range (-π, π).
-- `lat::Real` or `lat::AbstractVector`: Latitude(s) in the range (-π/2, π/2).
-- `TAA::Real` or `TAA::AbstractVector`: True anomaly angle(s) in the range (-π, π).
+- `lon::Real` or `lon::AbstractVector`: Longitude(s) in the range (-pi, pi).
+- `lat::Real` or `lat::AbstractVector`: Latitude(s) in the range (-pi/2, pi/2).
+- `TAA::Real` or `TAA::AbstractVector`: True anomaly angle(s) in the range (-pi, pi).
 
 # Key-Word Arguments
 - `T_day_max::Real=700.0`: Maximum dayside temperature at perihelion (K).

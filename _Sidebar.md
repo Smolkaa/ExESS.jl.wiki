@@ -13,7 +13,7 @@
 - [[Utilities and Reference]]
 
 Other
-[[FAQ]]
+[[Frequently Asked Questions]]
 
 ---
 

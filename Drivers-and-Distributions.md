@@ -58,7 +58,7 @@ mode(d)
 rms(d)
 ```
 
-See **[[FAQ]]** for a concise comparison of the velocity and flux-velocity distributions.
+See **[[Frequently Asked Questions]]** for a concise comparison of the velocity and flux-velocity distributions.
 
 ## Surface source distributions
 

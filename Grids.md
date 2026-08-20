@@ -137,10 +137,10 @@ X = GlobalSphericalPosition(sol, t)
 
 residence_time = zeros(length(grid))
 
-for (x, Δt) in zip(X, dt)
+for (x, delta_t) in zip(X, dt)
     idx = coord2idx(grid, x)
     idx == 0 && continue
-    residence_time[idx] += Δt
+    residence_time[idx] += delta_t
 end
 
 relative_density = residence_time ./ volumes(grid)

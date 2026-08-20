@@ -17,9 +17,9 @@ Positions and velocities can be given with ExESS coordinate types:
 
 ```julia
 x0 = GlobalSphericalPosition(
-    LUNAR_RADIUS + 1.0,  # radius [m]
-    0.0,                 # theta [rad]
-    0.0,                 # phi [rad]
+    LUNAR_RADIUS + 1.0,  # radius (m)
+    0.0,                 # theta (rad)
+    0.0,                 # phi (rad)
 )
 
 v0 = LocalCartesianVelocity(
@@ -290,7 +290,7 @@ lunar_surface_temperatures_HURLEY2015([S], grid)
 
 Calculates the lunar surface temperatures based on the analytic formula given in Hurley et
 al. 2015. The input parameters are in spherical, sub-solar coordinates, with the longitude
-`lon` in the range (-π, π) and the latitude `lat` in the range (-π/2, π/2).
+`lon` in the range (-pi, pi) and the latitude `lat` in the range (-pi/2, pi/2).
 
 # References
 - Hurley et al. (2015), An analytic function of lunar surface temperature for exospheric modeling, DOI: 10.1016/j.icarus.2014.08.043

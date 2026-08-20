@@ -28,7 +28,7 @@ using ExESS
 | **[[Grids]]** | Spherical surface and volume grids |
 | **[[Planetary Models and Constants]]** | Moon, Mercury, and Ceres |
 | **[[Utilities and Reference]]** | Constants, conversions, geometry, and miscellaneous functions |
-| **[[FAQ]]** | Short answers to recurring modeling and API questions |
+| **[[Frequently Asked Questions]]** | Short answers to recurring modeling and API questions |
 
 ## Units
 

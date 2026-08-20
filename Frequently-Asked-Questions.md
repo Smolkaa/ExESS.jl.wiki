@@ -1,6 +1,7 @@
 This page collects short answers to recurring questions about using ExESS in exosphere simulations. It is intentionally small and can be extended as new questions arise.
 
-## How do you handle photoionization in an exosphere simulation?
+<details>
+<summary><strong>How do you handle photoionization in an exosphere simulation?</strong></summary>
 
 ExESS does not currently impose a photoionization model. In a Monte Carlo simulation, photoionization can be implemented as a stochastic sink along the particle trajectory.
 
@@ -19,18 +20,18 @@ $$
 A minimal implementation is:
 
 ```julia
-function photoionized(rate, Δt)
-    return rand() > exp(-rate * Δt)
+function photoionized(rate, delta_t)
+    return rand() > exp(-rate * delta_t)
 end
 ```
 
 Applied to a sampled trajectory:
 
 ```julia
-rate = 5.25e-8  # example rate [s^-1]
+rate = 5.25e-8  # example rate (s-1)
 
-for (x, Δt) in zip(X_cart, dt)
-    if photoionized(rate, Δt)
+for (x, delta_t) in zip(X_cart, dt)
+    if photoionized(rate, delta_t)
         # remove the neutral particle from the simulation
         break
     end
@@ -44,8 +45,8 @@ function sunlit(x)
     return x.x > 0 || x.y^2 + x.z^2 > LUNAR_RADIUS^2
 end
 
-for (x, Δt) in zip(X_cart, dt)
-    if sunlit(x) && photoionized(rate, Δt)
+for (x, delta_t) in zip(X_cart, dt)
+    if sunlit(x) && photoionized(rate, delta_t)
         break
     end
 end
@@ -62,7 +63,10 @@ References:
 - [Huebner & Mukherjee (2015), *Photoionization and Photodissociation Rates in Solar and Blackbody Radiation Fields*](https://doi.org/10.1016/j.pss.2014.11.022).
 - [Bochsler et al. (2014), *Solar Photoionization Rates for Interstellar Neutrals in the Inner Heliosphere: H, He, O, and Ne*](https://doi.org/10.1088/0067-0049/210/1/12).
 
-## What is the difference between Maxwell-Boltzmann and Maxwell-Boltzmann Flux velocity distributions?
+</details>
+
+<details>
+<summary><strong>What is the difference between Maxwell-Boltzmann and Maxwell-Boltzmann Flux velocity distributions?</strong></summary>
 
 The non-flux Maxwell-Boltzmann distribution weights samples according to the thermal distribution itself. A flux distribution describes particles **crossing a surface** and therefore adds weighting by the outward normal velocity. Faster particles and trajectories directed more strongly through the surface contribute more to the flux.
 
@@ -88,7 +92,68 @@ The lunar-helium example uses `MBFluxVelocityDistribution` for surface launches.
 
 For background on desorption velocity distributions, see [Armand (1977)](https://doi.org/10.1016/0039-6028(77)90414-9).
 
-<!-- Add new FAQ entries above this line. -->
+</details>
+
+<details>
+<summary><strong>When should I use <code>trajectory</code> instead of <code>landing_position</code> or <code>time_of_flight</code>?</strong></summary>
+
+Use `landing_position` or `time_of_flight` when the particle follows a gravity-only ballistic hop and only the endpoint or duration is needed. These analytic helpers are faster than integrating the complete path. They return `NaN` values if the particle escapes.
+
+Use `trajectory` when the complete path, intermediate states, custom acceleration, or numerical boundary control is required. It returns an interpolatable SciML `ODESolution`.
+
+```julia
+# Start a ballistic hop at the lunar surface.
+x_surface = GlobalSphericalPosition(LUNAR_RADIUS, 0.0, 0.0)
+v0 = LocalCartesianVelocity(500.0, 0.0, 500.0)  # east, north, up (m/s)
+
+# Use the analytic helpers when only the result of the hop is needed.
+x_land = landing_position(x_surface, v0)
+flight_time = time_of_flight(x_surface, v0)  # (s)
+
+# Start just above the numerical integration boundary.
+x_start = GlobalSphericalPosition(LUNAR_RADIUS + 1.0, 0.0, 0.0)
+sol = trajectory(x_start, v0)
+
+# Evaluate the integrated path halfway through the simulation.
+sample_time = sol.t[end] / 2
+x_midpoint = GlobalSphericalPosition(sol, sample_time)
+```
+
+</details>
+
+<details>
+<summary><strong>How do I model a planetary body other than the Moon?</strong></summary>
+
+Replace every Moon-specific default used by the calculation. For analytic ballistic helpers, provide the central-body mass with `m`. For numerical integration, provide an acceleration function with the correct mass and set `rmin` to the body's surface radius.
+
+For Mercury, the required constants are included in ExESS:
+
+```julia
+# Define the launch state at Mercury.
+x_surface = GlobalSphericalPosition(MERCURY_RADIUS, 0.0, 0.0)
+x_start = GlobalSphericalPosition(MERCURY_RADIUS + 1.0, 0.0, 0.0)
+v0 = LocalCartesianVelocity(500.0, 0.0, 500.0)  # east, north, up (m/s)
+
+# Pass Mercury's mass to the analytic gravity-only helpers.
+x_land = landing_position(x_surface, v0; m=MERCURY_MASS)
+flight_time = time_of_flight(x_surface, v0; m=MERCURY_MASS)  # (s)
+
+# Use the same mass in the numerical acceleration function.
+gravity_mercury(x, v) = ddx_gravity(x; m=MERCURY_MASS)
+
+sol = trajectory(
+    x_start,
+    v0;
+    ddx=gravity_mercury,
+    rmin=MERCURY_RADIUS,  # surface boundary (m)
+)
+```
+
+For another body, replace `MERCURY_RADIUS` and `MERCURY_MASS` with the appropriate values. Surface-temperature, source, and loss models must be selected separately because changing the gravitational parameters does not change those physical assumptions.
+
+</details>
+
+<!-- Add new questions above this line. -->
 
 ## API reference
 

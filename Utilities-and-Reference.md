@@ -391,8 +391,8 @@ The solar declination `decl` can also be provided to include seasonal effects. T
 type `S` can be used to convert the output to the desired type.
 
 # Arguments
-- `lon::Real`: Longitude in the range (-π, π).
-- `lat::Real`: Latitude in the range (-π/2, π/2).
+- `lon::Real`: Longitude in the range (-pi, pi).
+- `lat::Real`: Latitude in the range (-pi/2, pi/2).
 - `slope::Real`: Local slope in radians.
 - `az::Real`: Local slope azimuth in radians (0 towards east - positive towards north).
 - `decl::Real`: Solar declination in radians.
